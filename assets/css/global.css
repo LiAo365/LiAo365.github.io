@@ -1,5 +1,36 @@
 @charset "utf-8";
 
+/* ===== Design tokens =====
+   One palette for the whole site: a single brand blue (with a deeper ink and a
+   soft tint), one secondary hue used only inside gradients, and shared radius /
+   shadow / motion values so every card, header and hover behaves the same. */
+:root {
+    --brand: #3567a8;
+    --brand-deep: #1f3f66;
+    --brand-2: #6a5acd;
+    --brand-soft: #edf3fa;
+    --brand-line: #d6e3f1;
+    --brand-gradient: linear-gradient(90deg, var(--brand) 0%, var(--brand-2) 100%);
+    --ink: #1f2d3d;
+    --muted: #6b7785;
+    --line: #e5ebf2;
+    --bg: #f4f7fb;
+    --radius: 14px;
+    --radius-sm: 10px;
+    --shadow-sm: 0 1px 2px rgba(31, 63, 102, 0.04), 0 4px 14px rgba(31, 63, 102, 0.05);
+    --shadow-md: 0 2px 6px rgba(31, 63, 102, 0.06), 0 12px 28px rgba(31, 63, 102, 0.10);
+    --ease: 0.22s ease;
+
+    /* Soft pastel palette for backgrounds: pale blue -> lavender -> mint.
+       Used only as light washes, never for text, so contrast is unaffected. */
+    --tint-blue: #dfeafc;
+    --tint-lavender: #ebe4fb;
+    --tint-mint: #ddf2e8;
+    --grad-soft: linear-gradient(135deg, var(--tint-blue) 0%, var(--tint-lavender) 55%, var(--tint-mint) 100%);
+    --grad-soft-fade: linear-gradient(90deg, var(--tint-blue) 0%, var(--tint-lavender) 45%, rgba(255, 255, 255, 0) 100%);
+    --grad-icon: linear-gradient(135deg, var(--brand) 0%, var(--brand-2) 100%);
+}
+
 /* ===== Base ===== */
 body {
     font-family: "Inter", "PingFang SC", "Hiragino Sans GB", "Microsoft YaHei", sans-serif;
@@ -27,7 +58,7 @@ h1, h2, h3, h4, h5, h6,
 }
 
 a {
-    color: #4a7298;
+    color: var(--brand);
     transition: color 0.2s ease;
 }
 
@@ -200,7 +231,7 @@ hr {
 .badge-publication.badge-danger,
 .badge-publication.badge-info,
 .badge-publication.badge-warning {
-    background-color: #4a7298;
+    background-color: var(--brand);
     color: #fff;
 }
 
@@ -215,12 +246,12 @@ hr {
 .badge-publication.badge-secondary,
 .badge-publication.badge-success {
     background-color: #eef2f7;
-    color: #4a7298;
+    color: var(--brand);
 }
 
 .badge-publication.badge-danger,
 .badge-publication.badge-info {
-    background-color: #4a7298;
+    background-color: var(--brand);
     color: #fff;
 }
 
@@ -292,7 +323,7 @@ hr {
 .tech-chip {
     display: inline-block;
     background-color: transparent;
-    color: #4a7298;
+    color: var(--brand);
     border: 1px solid #c7d7e3;
     font-size: 0.75rem;
     font-weight: 600;
@@ -336,14 +367,14 @@ h2.pt-4 {
 
 /* ===== Buttons ===== */
 .btn-outline-primary {
-    color: #4a7298;
+    color: var(--brand);
     border-color: #d0dde8;
     border-radius: 999px;
 }
 
 .btn-outline-primary:hover {
-    background-color: #4a7298;
-    border-color: #4a7298;
+    background-color: var(--brand);
+    border-color: var(--brand);
     color: #fff;
 }
 
@@ -438,7 +469,7 @@ div.lazy {
 }
 
 .blog-toc-list a.toc-active {
-    color: #4a7298;
+    color: var(--brand);
     font-weight: 500;
 }
 
@@ -484,7 +515,7 @@ html.lang-active-zh .lang-en {
 }
 
 .lang-toggle-label:hover {
-    color: #4a7298;
+    color: var(--brand);
 }
 
 .lang-toggle-label:focus {
@@ -496,7 +527,7 @@ html.lang-active-zh .lang-en {
 }
 
 .lang-toggle-label.lang-toggle-active {
-    background-color: #4a7298;
+    background-color: var(--brand);
     color: #fff;
     font-weight: 500;
 }
@@ -519,7 +550,7 @@ html.lang-active-zh .lang-en {
    icon + label heading (News, Selected Publications, Education, More page...),
    so the whole site reads as one system rather than per-widget one-offs. */
 .section-title i {
-    color: #4a7298;
+    color: var(--brand);
 }
 
 /* Sub-headings inside a shared card (Education / Experience / Honors on the
@@ -538,12 +569,12 @@ html.lang-active-zh .lang-en {
     padding: 0.85rem 1.1rem;
     background-color: #eef4f9;
     border: 1px solid #d8e6ee;
-    border-left: 3px solid #4a7298;
+    border-left: 3px solid var(--brand);
     border-radius: 0.6rem;
 }
 
 .callout-hire-me i {
-    color: #4a7298;
+    color: var(--brand);
     margin-right: 0.4rem;
 }
 
@@ -560,7 +591,7 @@ html.lang-active-zh .lang-en {
     right: 0.85rem;
     bottom: 0;
     height: 2px;
-    background-color: #4a7298;
+    background-color: var(--brand);
     border-radius: 2px;
 }
 
@@ -572,11 +603,11 @@ html.lang-active-zh .lang-en {
 }
 
 #navbar-year .nav-link:hover {
-    color: #4a7298;
+    color: var(--brand);
 }
 
 #navbar-year .nav-link.active {
-    border-left-color: #4a7298;
+    border-left-color: var(--brand);
 }
 
 /* Awards: hairline dividers instead of bullet points, consistent with the
@@ -599,7 +630,7 @@ html.lang-active-zh .lang-en {
     height: 26px;
     border-radius: 50%;
     background-color: #eef2f7;
-    color: #4a7298;
+    color: var(--brand);
     font-size: 0.75rem;
 }
 
@@ -634,4 +665,814 @@ html.lang-active-zh .lang-en {
 
 .news-icon {
     margin-right: 0.4rem;
+}
+
+
+/* ===== Unified site style (Dec 2026) =====
+   Everything below uses the tokens in :root, so every page — navbar, homepage,
+   publications, projects, blog, more — shares one look and one set of effects:
+     - surfaces: white cards on a soft blue-gray page, same radius/border/shadow
+     - headers:  page titles with a gradient accent bar; section titles with a
+                 tinted icon tile
+     - motion:   one hover recipe (tint + accent edge for list rows; lift +
+                 deeper shadow for standalone cards) */
+
+/* --- Page --- */
+body,
+body.bg-white {
+    background-color: var(--bg) !important;
+    color: var(--ink);
+}
+
+a:hover {
+    color: var(--brand-deep);
+}
+
+/* --- Navbar: same on every page; a thin brand gradient across the top --- */
+.navbar {
+    background: rgba(255, 255, 255, 0.82) !important;
+    border-bottom: 1px solid var(--line);
+    box-shadow: 0 1px 12px rgba(31, 63, 102, 0.04);
+}
+
+.navbar::before {
+    content: "";
+    position: absolute;
+    top: 0;
+    left: 0;
+    right: 0;
+    height: 3px;
+    background: var(--brand-gradient);
+}
+
+.navbar-brand strong {
+    background: linear-gradient(90deg, var(--brand-deep), var(--brand));
+    -webkit-background-clip: text;
+    background-clip: text;
+    -webkit-text-fill-color: transparent;
+    font-weight: 700;
+}
+
+.navbar .nav-link {
+    border-radius: 999px;
+    margin: 0 0.1rem;
+    transition: color var(--ease), background-color var(--ease);
+}
+
+.navbar .nav-link:hover {
+    color: var(--brand);
+    background-color: var(--brand-soft);
+}
+
+.navbar .nav-item.active .nav-link {
+    color: var(--brand);
+    background-color: var(--brand-soft);
+    font-weight: 600;
+}
+
+.navbar .nav-item.active .nav-link::after {
+    display: none;
+}
+
+/* --- Surfaces: one card style everywhere --- */
+.card,
+.bg-white.rounded-xl {
+    border: 1px solid var(--line) !important;
+    border-radius: var(--radius) !important;
+    box-shadow: var(--shadow-sm) !important;
+    transition: box-shadow var(--ease), border-color var(--ease);
+}
+
+.card:hover,
+.bg-white.rounded-xl:hover {
+    border-color: var(--brand-line) !important;
+}
+
+.rounded-xl {
+    border-radius: var(--radius) !important;
+}
+
+hr {
+    border-top-color: var(--line);
+}
+
+.border-gray,
+.border-bottom,
+.border-top {
+    border-color: var(--line) !important;
+}
+
+/* --- Page titles (Projects, More, year groups on Publications/Blog) --- */
+h2.pt-4 {
+    display: flex;
+    align-items: center;
+    gap: 0.6rem;
+    font-size: 1.35rem;
+    font-weight: 700;
+    color: var(--ink);
+    letter-spacing: 0;
+    text-transform: none;
+    margin-bottom: 0.9rem;
+}
+
+h2.pt-4::before {
+    content: "";
+    width: 5px;
+    height: 1.15em;
+    border-radius: 3px;
+    background: linear-gradient(180deg, var(--brand), var(--brand-2));
+}
+
+#navbar-year .nav-link.active {
+    color: var(--brand);
+    border-left-color: var(--brand);
+}
+
+/* --- Section titles: tinted icon tile + card header band --- */
+.section-title {
+    display: flex;
+    align-items: center;
+    flex-wrap: wrap;
+    gap: 0.6rem;
+    color: var(--ink);
+}
+
+.section-title > i {
+    display: inline-flex;
+    align-items: center;
+    justify-content: center;
+    width: 32px;
+    height: 32px;
+    border-radius: var(--radius-sm);
+    background-color: var(--brand-soft);
+    color: var(--brand) !important;
+    font-size: 0.9rem;
+}
+
+h5.section-title.border-bottom,
+h6.section-title.border-bottom {
+    background: linear-gradient(90deg, #f6f9fd 0%, #ffffff 70%);
+    border-top-left-radius: var(--radius);
+    border-top-right-radius: var(--radius);
+}
+
+.subsection-title {
+    position: relative;
+    border-bottom: 1px solid var(--line);
+}
+
+.subsection-title::after {
+    content: "";
+    position: absolute;
+    left: 0;
+    bottom: -1px;
+    width: 44px;
+    height: 2px;
+    border-radius: 2px;
+    background: var(--brand-gradient);
+}
+
+/* Project entries without a logo use the same icon tile as section titles. */
+.project-icon-fallback {
+    width: 32px;
+    height: 32px;
+    border-radius: var(--radius-sm);
+    background-color: var(--brand-soft);
+    color: var(--brand);
+    font-size: 0.85rem;
+}
+
+/* --- One hover effect for every list row (publications, projects, blog) --- */
+.list-row {
+    position: relative;
+    transition: background-color var(--ease);
+}
+
+.list-row::before {
+    content: "";
+    position: absolute;
+    left: 0;
+    top: 14px;
+    bottom: 14px;
+    width: 3px;
+    border-radius: 3px;
+    background: linear-gradient(180deg, var(--brand), var(--brand-2));
+    opacity: 0;
+    transition: opacity var(--ease);
+}
+
+.list-row:hover {
+    background-color: #f8fbff;
+}
+
+.list-row:hover::before {
+    opacity: 1;
+}
+
+.list-row img.lazy {
+    transition: transform var(--ease), box-shadow var(--ease);
+}
+
+.list-row:hover img.lazy {
+    transform: scale(1.03);
+    box-shadow: var(--shadow-md);
+}
+
+.list-row h5 a.text-dark:hover {
+    color: var(--brand) !important;
+    text-decoration: none;
+}
+
+/* --- Homepage hero --- */
+.profile-hero {
+    background:
+        radial-gradient(circle at 0% 0%, rgba(53, 103, 168, 0.09), transparent 40%),
+        #fff !important;
+}
+
+.profile-name {
+    font-weight: 700 !important;
+    font-size: 2.6rem;
+    letter-spacing: -0.03em;
+}
+
+@media (max-width: 575.98px) {
+    .profile-name {
+        font-size: 2.1rem;
+    }
+}
+
+.profile-name > .lang-en,
+.profile-name > .lang-zh {
+    background: linear-gradient(90deg, var(--brand-deep), var(--brand));
+    -webkit-background-clip: text;
+    background-clip: text;
+    -webkit-text-fill-color: transparent;
+}
+
+.profile-name small {
+    -webkit-text-fill-color: var(--muted);
+    font-weight: 500;
+}
+
+.profile-portrait {
+    border: 4px solid #fff;
+    box-shadow: 0 0 0 1px var(--brand-line), var(--shadow-md);
+}
+
+.profile-highlights {
+    display: flex;
+    flex-wrap: wrap;
+    gap: 0.45rem;
+}
+
+.highlight-pill {
+    display: inline-flex;
+    align-items: center;
+    gap: 0.4rem;
+    padding: 0.26rem 0.75rem;
+    font-size: 0.82rem;
+    color: var(--ink);
+    background-color: #fff;
+    border: 1px solid var(--brand-line);
+    border-radius: 999px;
+}
+
+.highlight-pill i,
+.highlight-pill strong {
+    color: var(--brand);
+}
+
+.highlight-pill strong {
+    font-weight: 700;
+}
+
+/* Strengths: quiet cards in the same style as every other card on the site. */
+.strength-grid {
+    clear: both;
+    display: grid;
+    grid-template-columns: repeat(3, minmax(0, 1fr));
+    gap: 0.85rem;
+    margin: 1.5rem 0 0.5rem;
+}
+
+@media (max-width: 991.98px) {
+    .strength-grid {
+        grid-template-columns: 1fr;
+    }
+}
+
+.strength-card {
+    display: flex;
+    flex-direction: column;
+    gap: 0.6rem;
+    padding: 1rem 1.1rem;
+    background-color: #fff;
+    border: 1px solid var(--line);
+    border-radius: var(--radius-sm);
+    transition: border-color var(--ease), box-shadow var(--ease), transform var(--ease);
+}
+
+.strength-card:hover {
+    border-color: var(--brand-line);
+    box-shadow: var(--shadow-md);
+    transform: translateY(-2px);
+}
+
+.strength-icon {
+    display: inline-flex;
+    align-items: center;
+    justify-content: center;
+    width: 32px;
+    height: 32px;
+    border-radius: var(--radius-sm);
+    background-color: var(--brand-soft);
+    color: var(--brand);
+    font-size: 0.9rem;
+}
+
+.strength-body {
+    font-size: 0.88rem;
+    line-height: 1.65;
+    color: #4b5563;
+}
+
+.strength-title {
+    font-size: 0.98rem;
+    font-weight: 600;
+    color: var(--ink);
+}
+
+.strength-stat {
+    font-size: 0.88rem;
+    font-weight: 600;
+    color: var(--brand);
+    margin: 0.1rem 0 0.4rem;
+}
+
+.strength-stat small {
+    font-size: 0.75rem;
+    font-weight: 500;
+    color: var(--muted);
+}
+
+/* --- Callout + buttons + toggle share the brand tint --- */
+.callout-hire-me {
+    background-color: var(--brand-soft);
+    border: 1px solid var(--brand-line);
+    border-left: 3px solid var(--brand);
+    border-radius: var(--radius-sm);
+}
+
+.lang-toggle {
+    border-color: var(--line);
+    background-color: #fff;
+}
+
+/* Bootstrap's d-sm-block forces display:block on the icon tile; keep it centred. */
+@media (min-width: 576px) {
+    .project-icon-fallback.d-sm-block {
+        display: inline-flex !important;
+        flex: 0 0 auto;
+    }
+}
+
+/* Blog tags use the same tint as the rest of the site's chips. */
+.badge-light {
+    background-color: var(--brand-soft);
+    color: var(--brand);
+    border-radius: 999px;
+    padding: 0.2em 0.6em;
+}
+
+/* Strength cards: three short points each, so the cards come out the same
+   height. Small brand dots instead of default bullets; a dashed rule separates
+   the headline figure from the points. */
+.strength-stat {
+    padding-bottom: 0.55rem;
+    border-bottom: 1px dashed var(--line);
+}
+
+.strength-points {
+    list-style: none;
+    padding: 0;
+    margin: 0;
+}
+
+.strength-points li {
+    position: relative;
+    padding-left: 0.95rem;
+    margin-bottom: 0.35rem;
+    line-height: 1.55;
+}
+
+.strength-points li:last-child {
+    margin-bottom: 0;
+}
+
+.strength-points li::before {
+    content: "";
+    position: absolute;
+    left: 0;
+    top: 0.62em;
+    width: 5px;
+    height: 5px;
+    border-radius: 50%;
+    background-color: var(--brand);
+    opacity: 0.6;
+}
+
+/* ===== Item cards: one card per publication / project / blog post =====
+   Same surface as every other card (radius, border, shadow) and the same hover
+   recipe as the strength cards (2px lift + deeper shadow + brand border). */
+.item-card-list {
+    display: flex;
+    flex-direction: column;
+    gap: 1rem;
+}
+
+.item-card {
+    position: relative;
+    background-color: #fff;
+    border: 1px solid var(--line);
+    border-radius: var(--radius);
+    box-shadow: var(--shadow-sm);
+    transition: transform var(--ease), box-shadow var(--ease), border-color var(--ease);
+}
+
+.item-card:hover {
+    transform: translateY(-2px);
+    border-color: var(--brand-line);
+    box-shadow: var(--shadow-md);
+}
+
+/* Section heading that sits above a list of cards (Selected Publications). */
+.section-heading {
+    margin-bottom: 0.9rem;
+    padding: 0 0.25rem;
+}
+
+/* --- Publication card --- */
+.pub-card {
+    display: flex;
+    gap: 1.25rem;
+    padding: 1.1rem;
+}
+
+.pub-thumb {
+    flex: 0 0 240px;
+    align-self: flex-start;
+}
+
+.pub-thumb a {
+    display: block;
+}
+
+.pub-thumb img,
+.pub-thumb svg {
+    display: block;
+    width: 100%;
+    aspect-ratio: 3 / 2;
+    object-fit: contain;
+    background-color: #fff;
+    border: 1px solid var(--line);
+    border-radius: var(--radius-sm);
+    transition: transform var(--ease), box-shadow var(--ease);
+}
+
+.pub-card:hover .pub-thumb img {
+    transform: scale(1.02);
+    box-shadow: var(--shadow-md);
+}
+
+.pub-body {
+    flex: 1 1 auto;
+    min-width: 0;
+}
+
+.pub-venue {
+    display: flex;
+    flex-wrap: wrap;
+    align-items: center;
+    gap: 0.2rem;
+    margin-bottom: 0.35rem;
+    font-size: 0.78rem;
+    font-weight: 600;
+    letter-spacing: 0.02em;
+    color: var(--brand);
+}
+
+.pub-venue .badge-publication {
+    margin-left: 0.25rem;
+}
+
+.pub-title {
+    font-size: 1.08rem;
+    font-weight: 600;
+    line-height: 1.4;
+    margin: 0 0 0.3rem;
+}
+
+.pub-title a {
+    color: var(--ink);
+}
+
+.pub-title a:hover {
+    color: var(--brand);
+    text-decoration: none;
+}
+
+.pub-authors {
+    font-size: 0.85rem;
+    margin: 0 0 0.4rem;
+    color: #4b5563;
+}
+
+.pub-abstract {
+    font-size: 0.85rem;
+    line-height: 1.6;
+    color: var(--muted);
+    margin: 0;
+}
+
+.pub-links {
+    display: flex;
+    flex-wrap: wrap;
+    gap: 0.4rem;
+    margin-top: 0.75rem;
+}
+
+.pub-link {
+    display: inline-flex;
+    align-items: center;
+    gap: 0.35rem;
+    padding: 0.22rem 0.75rem;
+    font-size: 0.78rem;
+    font-weight: 600;
+    color: var(--brand);
+    background-color: var(--brand-soft);
+    border: 1px solid var(--brand-line);
+    border-radius: 999px;
+    transition: background-color var(--ease), color var(--ease), border-color var(--ease);
+}
+
+a.pub-link:hover {
+    color: #fff;
+    background-color: var(--brand);
+    border-color: var(--brand);
+    text-decoration: none;
+}
+
+.pub-link.is-disabled {
+    color: #9aa5b1;
+    background-color: #f5f7fa;
+    border-color: var(--line);
+    font-weight: 500;
+    cursor: default;
+}
+
+/* Phones / narrow tablets: figure on top, full width. */
+@media (max-width: 767.98px) {
+    .pub-card {
+        flex-direction: column;
+        gap: 0.9rem;
+    }
+
+    .pub-thumb {
+        flex-basis: auto;
+        width: 100%;
+    }
+}
+
+/* Blog card title hover, matching publication titles. */
+.item-card h5 a.text-dark:hover {
+    color: var(--brand) !important;
+    text-decoration: none;
+}
+
+/* Generated bubble placeholders (papers without a cover) are muted so they
+   don't outshine real figures at the larger thumbnail size. */
+.pub-thumb svg.bubble-visual-hash {
+    opacity: 0.45;
+    background-color: var(--brand-soft);
+}
+
+/* Research-focus line directly under the name: reads as a subtitle, so the
+   key-number badges below stay on a single row. */
+.profile-focus {
+    display: flex;
+    align-items: baseline;
+    gap: 0.5rem;
+    margin: 0.15rem 0 0.6rem;
+    font-size: 1.05rem;
+    font-weight: 600;
+    color: var(--brand);
+}
+
+.profile-focus i {
+    font-size: 0.9rem;
+    opacity: 0.85;
+}
+
+/* "Open to work" note: exactly the same card surface and hover as the
+   strength cards above it (white, hairline border, icon tile, 2px lift). */
+.callout-hire-me {
+    display: flex;
+    align-items: center;
+    gap: 0.85rem;
+    margin-top: 0.85rem;
+    padding: 0.9rem 1.1rem;
+    background-color: #fff;
+    border: 1px solid var(--line);
+    border-radius: var(--radius-sm);
+    transition: border-color var(--ease), box-shadow var(--ease), transform var(--ease);
+}
+
+.callout-hire-me:hover {
+    border-color: var(--brand-line);
+    box-shadow: var(--shadow-md);
+    transform: translateY(-2px);
+}
+
+.callout-icon {
+    flex: 0 0 auto;
+    display: inline-flex;
+    align-items: center;
+    justify-content: center;
+    width: 32px;
+    height: 32px;
+    border-radius: var(--radius-sm);
+    background-color: var(--brand-soft);
+    color: var(--brand);
+    font-size: 0.85rem;
+}
+
+.callout-hire-me .callout-icon i {
+    margin-right: 0;
+    color: var(--brand);
+}
+
+.callout-text {
+    font-size: 0.95rem;
+    line-height: 1.6;
+}
+
+/* ===== Soft gradients (Dec 2026) =====
+   One pastel gradient family (--grad-soft) layered over the existing system so
+   the site has color depth without adding new accent hues. */
+
+/* Page: three faint pastel glows behind everything. */
+body,
+body.bg-white {
+    background-image:
+        radial-gradient(ellipse 70% 55% at 0% 0%, rgba(150, 190, 245, 0.24), transparent 72%),
+        radial-gradient(ellipse 60% 50% at 100% 15%, rgba(190, 170, 245, 0.20), transparent 72%),
+        radial-gradient(ellipse 70% 50% at 20% 100%, rgba(150, 220, 190, 0.16), transparent 72%),
+        radial-gradient(ellipse 60% 45% at 100% 100%, rgba(170, 200, 245, 0.14), transparent 72%),
+        linear-gradient(180deg, #f5f8fd 0%, #f8f7fd 50%, #f5faf8 100%) !important;
+    background-attachment: fixed !important;
+}
+
+/* Hero: pastel wash from the top-left corner. */
+.profile-hero {
+    background:
+        radial-gradient(circle at 0% 0%, rgba(150, 190, 245, 0.30), transparent 45%),
+        radial-gradient(circle at 100% 0%, rgba(190, 170, 245, 0.25), transparent 42%),
+        radial-gradient(circle at 55% 100%, rgba(150, 220, 190, 0.18), transparent 50%),
+        #fff !important;
+}
+
+/* Card header bands (News, More page sections) fade from the pastel gradient. */
+h5.section-title.border-bottom,
+h6.section-title.border-bottom {
+    background: var(--grad-soft-fade);
+}
+
+/* Section icon tiles and strength/project icon tiles: pastel gradient. */
+.section-title > i,
+.strength-icon,
+.project-icon-fallback {
+    background: var(--grad-soft);
+}
+
+/* Navbar active / hover pill and badges under the name. */
+.navbar .nav-link:hover,
+.navbar .nav-item.active .nav-link {
+    background: var(--grad-soft);
+}
+
+.highlight-pill {
+    background: linear-gradient(135deg, #ffffff 0%, var(--tint-blue) 100%);
+}
+
+/* Strength cards and item cards: a barely-there top tint that deepens on hover. */
+.strength-card,
+.item-card {
+    background: linear-gradient(180deg, #f1f6fe 0%, #ffffff 60%);
+}
+
+.strength-card:hover,
+.item-card:hover {
+    background: linear-gradient(180deg, var(--tint-blue) 0%, #ffffff 60%);
+}
+
+/* Link buttons on publication cards. */
+.pub-link:not(.is-disabled) {
+    background: var(--grad-soft);
+}
+
+a.pub-link:hover {
+    background: var(--grad-icon);
+}
+
+/* "Open to work" card: the one call to action on the page, so it gets the
+   full pastel gradient, a gradient border and a solid gradient icon tile. */
+.callout-hire-me {
+    position: relative;
+    background:
+        linear-gradient(120deg, #e4eefc 0%, #eee8fc 55%, #e5f5ee 100%) padding-box,
+        linear-gradient(120deg, rgba(53, 103, 168, 0.55), rgba(106, 90, 205, 0.55), rgba(10, 138, 90, 0.45)) border-box;
+    border: 1px solid transparent;
+    box-shadow: 0 4px 14px rgba(53, 103, 168, 0.10);
+}
+
+.callout-hire-me:hover {
+    border-color: transparent;
+    box-shadow: 0 10px 26px rgba(53, 103, 168, 0.18);
+}
+
+.callout-hire-me .callout-icon {
+    background: var(--grad-icon);
+    color: #fff;
+    box-shadow: 0 4px 10px rgba(53, 103, 168, 0.30);
+}
+
+.callout-hire-me .callout-icon i {
+    color: #fff;
+}
+
+.callout-text {
+    color: var(--ink);
+}
+
+.callout-text strong {
+    color: var(--brand-deep);
+}
+
+/* Navbar: translucent pastel gradient (same blue -> lavender -> mint family as
+   the page) instead of flat white, so it blends with the background. The
+   active/hover pill flips to translucent white so it still stands out. */
+.navbar {
+    background:
+        linear-gradient(90deg,
+            rgba(214, 229, 252, 0.78) 0%,
+            rgba(229, 220, 250, 0.78) 50%,
+            rgba(214, 239, 228, 0.78) 100%) !important;
+    backdrop-filter: blur(16px) saturate(140%);
+    -webkit-backdrop-filter: blur(16px) saturate(140%);
+    border-bottom: 1px solid rgba(53, 103, 168, 0.12);
+    box-shadow: 0 2px 16px rgba(53, 103, 168, 0.08);
+}
+
+.navbar .nav-link {
+    color: #4b5a6b;
+}
+
+.navbar .nav-link:hover,
+.navbar .nav-item.active .nav-link {
+    background: rgba(255, 255, 255, 0.75);
+    box-shadow: 0 1px 4px rgba(53, 103, 168, 0.10);
+}
+
+.navbar .lang-toggle,
+.navbar-toggler {
+    background-color: rgba(255, 255, 255, 0.7);
+    border-color: rgba(53, 103, 168, 0.15);
+}
+
+/* The expanded mobile menu overlays content, so it needs an opaque version. */
+@media (max-width: 767.98px) {
+    .navbar .navbar-collapse.show,
+    .navbar .navbar-collapse.collapsing {
+        background: linear-gradient(90deg, #dce8fb 0%, #e8e0fa 50%, #dcf0e6 100%);
+    }
+}
+
+/* Content cards (Education/Experience/Awards, News, More page, blog posts):
+   a lighter version of the hero's pastel corner washes instead of flat white.
+   !important is needed to beat Bootstrap's .bg-white utility. */
+.card.bg-white:not(.profile-hero),
+.bg-white.rounded-xl {
+    background:
+        radial-gradient(circle at 0% 0%, rgba(150, 190, 245, 0.20), transparent 40%),
+        radial-gradient(circle at 100% 0%, rgba(190, 170, 245, 0.16), transparent 38%),
+        radial-gradient(circle at 50% 100%, rgba(150, 220, 190, 0.12), transparent 50%),
+        linear-gradient(165deg, #f7f9fe 0%, #f9f7fe 50%, #f6fbf8 100%) !important;
+}
+
+/* Header bands inside those cards sit on the wash, so keep them transparent at
+   the right end instead of fading to solid white. */
+h5.section-title.border-bottom,
+h6.section-title.border-bottom {
+    background: linear-gradient(90deg, rgba(214, 229, 252, 0.65) 0%, rgba(229, 220, 250, 0.45) 45%, transparent 100%);
 }

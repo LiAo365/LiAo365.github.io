@@ -23,6 +23,7 @@ news: "News"
 selected_publications: "Selected Publications"
 view_all: "(view all)"
 all_publications: "All publications"
+coming_soon: "Coming soon"
 
 # Projects
 projects: "Projects"
@@ -40,7 +41,6 @@ more: "More"
 skills: "Skills"
 languages: "Languages"
 elsewhere: "Elsewhere"
-showcase: "Showcase"
 
 # Footer
 last_updated: "Last updated:"

@@ -1,6 +1,6 @@
 <div class="row">
     <div class="col">
-        <div class="card border-0 shadow-sm bg-white">
+        <div class="card border-0 shadow-sm bg-white profile-hero">
             <div class="card-body p-4 p-md-5">
                 <div class="row">
                     <div class="col">
@@ -9,7 +9,7 @@
                         <div class="figure float-right ml-4 mb-4 d-none d-md-block">
                             <img
                                 src="{{ site.data.profile.portrait_url | relative_url }}"
-                                class="figure-img img-fluid rounded-xl"
+                                class="figure-img img-fluid rounded-xl profile-portrait"
                                 style="height: 200px;"
                                 data-toggle="tooltip"
                                 data-placement="top"
@@ -18,7 +18,7 @@
                         {% endif %}
 
                         <div class="d-flex">
-                            <div class="h1 font-weight-normal mb-1">
+                            <div class="h1 font-weight-normal mb-1 profile-name">
                                 <span class="lang-en">{{ site.data.profile.primary_name }} <small class="text-muted">{{ site.data.profile.secondary_name }}</small></span>
                                 <span class="lang-zh">{{ site.data.profile.primary_name_zh | default: site.data.profile.primary_name }} <small class="text-muted">{{ site.data.profile.secondary_name_zh }}</small></span>
                             </div>
@@ -28,6 +28,14 @@
                             </div>
                             {% endif %}
                         </div>
+
+                        {% if site.data.profile.research_focus %}
+                        <div class="profile-focus">
+                            <i class="fas fa-shield-alt"></i>
+                            <span class="lang-en">{{ site.data.profile.research_focus }}</span>
+                            <span class="lang-zh">{{ site.data.profile.research_focus_zh | default: site.data.profile.research_focus }}</span>
+                        </div>
+                        {% endif %}
 
                         <div class="text-profile-position text-muted">
                             <div class="lang-en">
@@ -41,6 +49,14 @@
                                 {% endfor %}
                             </div>
                         </div>
+
+                        {% if site.data.profile.highlights %}
+                        <div class="profile-highlights mt-3">
+                            {% for h in site.data.profile.highlights %}
+                            <span class="highlight-pill"><i class="{{ h.icon }}"></i><span class="lang-en">{{ h.text }}</span><span class="lang-zh">{{ h.text_zh | default: h.text }}</span></span>
+                            {% endfor %}
+                        </div>
+                        {% endif %}
 
                         <div class="text-profile-bio mt-4" {% if site.data.profile.short_bio_text_justify %}style="text-align: justify;"{% endif %}>
                             <div class="lang-en">{{ site.data.profile.short_bio }}</div>

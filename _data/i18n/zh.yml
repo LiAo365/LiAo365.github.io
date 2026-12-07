@@ -23,6 +23,7 @@ news: "最新动态"
 selected_publications: "代表性论文"
 view_all: "（查看全部）"
 all_publications: "全部论文"
+coming_soon: "即将公开"
 
 # 项目
 projects: "项目经历"
@@ -40,7 +41,6 @@ more: "更多"
 skills: "技术能力"
 languages: "语言能力"
 elsewhere: "其他链接"
-showcase: "作品展示"
 
 # 页脚
 last_updated: "最后更新："
