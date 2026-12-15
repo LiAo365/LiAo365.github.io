@@ -1751,3 +1751,112 @@ a.pub-link:hover {
     .profile-portrait:hover,
     .pub-card:hover .pub-thumb img { transform: none; }
 }
+
+/* ===== Liquid Glass (Dec 2026) =====
+   Per Apple's HIG, Liquid Glass belongs to the navigation layer that floats
+   above content — not to the content itself. So content cards stay solid
+   white, and the glass is the floating navbar. What makes it "liquid" rather
+   than frosted:
+     - refraction: the content scrolling underneath is bent by a lens-shaped
+       rim (an SVG displacement map built by common.js for the bar's exact
+       size; Chromium browsers only — others fall back to frosted blur);
+     - clarity: only a light blur, so you see the page through the glass;
+     - specular light: a bright rim, plus a highlight that follows the pointer. */
+
+.navbar.fixed-top {
+    top: 12px;
+    left: 12px;
+    right: 12px;
+    max-width: 1140px;
+    margin: 0 auto;
+    border: none;
+    border-radius: 999px;
+    padding: 0.4rem 0.6rem;
+    /* Fallback material (Safari / Firefox): frosted glass. */
+    background:
+        radial-gradient(360px circle at var(--mx, 50%) var(--my, -60%), rgba(255, 255, 255, 0.55), transparent 50%),
+        rgba(255, 255, 255, 0.6) !important;
+    backdrop-filter: blur(24px) saturate(180%);
+    -webkit-backdrop-filter: blur(24px) saturate(180%);
+    box-shadow:
+        inset 0 1px 0.5px rgba(255, 255, 255, 0.95),
+        inset 0 -1px 0.5px rgba(255, 255, 255, 0.5),
+        inset 1px 0 0.5px rgba(255, 255, 255, 0.45),
+        inset -1px 0 0.5px rgba(255, 255, 255, 0.45),
+        inset 0 0 0 1px rgba(0, 0, 0, 0.05),
+        0 8px 28px rgba(0, 0, 0, 0.10);
+}
+
+/* Real refraction (Chromium): mostly clear glass, lens-bent at the rim. */
+html.lg-refract .navbar.fixed-top {
+    background:
+        radial-gradient(360px circle at var(--mx, 50%) var(--my, -60%), rgba(255, 255, 255, 0.45), transparent 50%),
+        linear-gradient(180deg, rgba(255, 255, 255, 0.50), rgba(255, 255, 255, 0.32)) !important;
+    backdrop-filter: url(#lg-navbar) blur(3px) saturate(185%) brightness(1.06);
+    -webkit-backdrop-filter: url(#lg-navbar) blur(3px) saturate(185%) brightness(1.06);
+}
+
+/* Text on clear glass needs a touch of separation from what scrolls below. */
+html.lg-refract .navbar .nav-link,
+html.lg-refract .navbar-brand strong {
+    text-shadow: 0 0 10px rgba(255, 255, 255, 0.9), 0 0 2px rgba(255, 255, 255, 0.9);
+}
+
+.navbar.fixed-top.navbar-scrolled {
+    box-shadow:
+        inset 0 1px 0.5px rgba(255, 255, 255, 0.95),
+        inset 0 -1px 0.5px rgba(255, 255, 255, 0.5),
+        inset 1px 0 0.5px rgba(255, 255, 255, 0.45),
+        inset -1px 0 0.5px rgba(255, 255, 255, 0.45),
+        inset 0 0 0 1px rgba(0, 0, 0, 0.06),
+        0 12px 36px rgba(0, 0, 0, 0.14);
+}
+
+/* Controls inside the bar are glass droplets on the glass. */
+.navbar .nav-link:hover { background: rgba(255, 255, 255, 0.4); }
+
+.navbar .nav-item.active .nav-link {
+    background: rgba(255, 255, 255, 0.7);
+    box-shadow: inset 0 1px 0 #fff, inset 0 0 0 1px rgba(255, 255, 255, 0.6), 0 2px 8px rgba(0, 0, 0, 0.10);
+}
+
+.navbar .lang-toggle,
+.navbar-toggler {
+    background: rgba(255, 255, 255, 0.35);
+    border-color: transparent;
+    box-shadow: inset 0 1px 0 rgba(255, 255, 255, 0.8), inset 0 0 0 1px rgba(0, 0, 0, 0.05);
+}
+
+@media (max-width: 767.98px) {
+    .navbar.fixed-top { border-radius: 24px; }
+
+    .navbar .navbar-collapse.show,
+    .navbar .navbar-collapse.collapsing {
+        background: transparent;
+        margin: 0;
+        padding: 0.25rem 0;
+    }
+
+    /* An open menu covers content: use the frosted material for legibility. */
+    html.lg-refract .navbar.fixed-top:has(.navbar-collapse.show) {
+        background: rgba(255, 255, 255, 0.85) !important;
+        backdrop-filter: blur(24px) saturate(180%);
+        -webkit-backdrop-filter: blur(24px) saturate(180%);
+    }
+}
+
+/* Glossy icon tiles (strength cards, callout): iOS-style top highlight. */
+.strength-icon,
+.callout-hire-me .callout-icon {
+    background-image: linear-gradient(180deg, rgba(255, 255, 255, 0.35), rgba(255, 255, 255, 0) 60%);
+    box-shadow: inset 0 1px 0 rgba(255, 255, 255, 0.5), 0 4px 10px rgba(0, 0, 0, 0.12);
+}
+
+@media (prefers-reduced-transparency: reduce) {
+    .navbar.fixed-top,
+    html.lg-refract .navbar.fixed-top {
+        background: rgba(255, 255, 255, 0.97) !important;
+        backdrop-filter: none;
+        -webkit-backdrop-filter: none;
+    }
+}
