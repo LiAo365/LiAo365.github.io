@@ -40,3 +40,12 @@ $(function () {
         $grid.masonry('layout');
     });
 })
+
+// Navbar: add a soft shadow once the page scrolls under it (Apple-style glass bar).
+(function () {
+    var nav = document.querySelector('.navbar');
+    if (!nav) return;
+    var update = function () { nav.classList.toggle('navbar-scrolled', window.scrollY > 4); };
+    window.addEventListener('scroll', update, { passive: true });
+    update();
+})();

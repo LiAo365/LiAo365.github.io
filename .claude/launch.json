@@ -4,8 +4,30 @@
     {
       "name": "jekyll-dev",
       "runtimeExecutable": "bundle",
-      "runtimeArgs": ["exec", "jekyll", "serve", "--livereload"],
+      "runtimeArgs": [
+        "exec",
+        "jekyll",
+        "serve",
+        "--livereload"
+      ],
       "port": 4000
+    },
+    {
+      "name": "jekyll-alt",
+      "runtimeExecutable": "bundle",
+      "runtimeArgs": [
+        "exec",
+        "jekyll",
+        "serve",
+        "--port",
+        "4001",
+        "--livereload",
+        "--livereload-port",
+        "35730",
+        "--destination",
+        "/tmp/jekyll-alt-site"
+      ],
+      "port": 4001
     }
   ]
 }

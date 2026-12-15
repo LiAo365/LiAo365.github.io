@@ -1317,162 +1317,437 @@ a.pub-link:hover {
     line-height: 1.6;
 }
 
-/* ===== Soft gradients (Dec 2026) =====
-   One pastel gradient family (--grad-soft) layered over the existing system so
-   the site has color depth without adding new accent hues. */
+/* ===== Apple-style design layer (Dec 2026) =====
+   Follows Apple's Human Interface principles, applied on top of the rules above:
+     - Clarity:   SF Pro system type, near-black ink (#1d1d1f), one accent blue
+                  (#0071e3), tight-tracked bold headlines, generous whitespace.
+     - Deference: neutral #f5f5f7 page with plain white cards — no gradients,
+                  no decorative bars; content (figures, titles) carries colour.
+     - Depth:     frosted-glass navbar, large continuous radii, soft diffuse
+                  shadows, and a gentle spring-like hover (lift + shadow). */
+:root {
+    --brand: #0071e3;
+    --brand-deep: #0058b0;
+    --brand-2: #0071e3;
+    --brand-soft: #eef5ff;
+    --brand-line: rgba(0, 113, 227, 0.22);
+    --brand-gradient: var(--brand);
+    --ink: #1d1d1f;
+    --muted: #6e6e73;
+    --line: rgba(0, 0, 0, 0.08);
+    --bg: #f5f5f7;
+    --fill: #f5f5f7;
+    --radius: 12px;
+    --radius-sm: 8px;
+    --shadow-sm: 0 1px 2px rgba(0, 0, 0, 0.04), 0 4px 16px rgba(0, 0, 0, 0.06);
+    --shadow-md: 0 4px 10px rgba(0, 0, 0, 0.05), 0 18px 40px rgba(0, 0, 0, 0.13);
+    --ease: 0.3s cubic-bezier(0.25, 0.1, 0.25, 1);
+    --apple-green: #248a3d;
+    --apple-purple: #8944ab;
+}
 
-/* Page: three faint pastel glows behind everything. */
+/* --- Type & page --- */
 body,
 body.bg-white {
-    background-image:
-        radial-gradient(ellipse 70% 55% at 0% 0%, rgba(150, 190, 245, 0.24), transparent 72%),
-        radial-gradient(ellipse 60% 50% at 100% 15%, rgba(190, 170, 245, 0.20), transparent 72%),
-        radial-gradient(ellipse 70% 50% at 20% 100%, rgba(150, 220, 190, 0.16), transparent 72%),
-        radial-gradient(ellipse 60% 45% at 100% 100%, rgba(170, 200, 245, 0.14), transparent 72%),
-        linear-gradient(180deg, #f5f8fd 0%, #f8f7fd 50%, #f5faf8 100%) !important;
-    background-attachment: fixed !important;
-}
-
-/* Hero: pastel wash from the top-left corner. */
-.profile-hero {
-    background:
-        radial-gradient(circle at 0% 0%, rgba(150, 190, 245, 0.30), transparent 45%),
-        radial-gradient(circle at 100% 0%, rgba(190, 170, 245, 0.25), transparent 42%),
-        radial-gradient(circle at 55% 100%, rgba(150, 220, 190, 0.18), transparent 50%),
-        #fff !important;
-}
-
-/* Card header bands (News, More page sections) fade from the pastel gradient. */
-h5.section-title.border-bottom,
-h6.section-title.border-bottom {
-    background: var(--grad-soft-fade);
-}
-
-/* Section icon tiles and strength/project icon tiles: pastel gradient. */
-.section-title > i,
-.strength-icon,
-.project-icon-fallback {
-    background: var(--grad-soft);
-}
-
-/* Navbar active / hover pill and badges under the name. */
-.navbar .nav-link:hover,
-.navbar .nav-item.active .nav-link {
-    background: var(--grad-soft);
-}
-
-.highlight-pill {
-    background: linear-gradient(135deg, #ffffff 0%, var(--tint-blue) 100%);
-}
-
-/* Strength cards and item cards: a barely-there top tint that deepens on hover. */
-.strength-card,
-.item-card {
-    background: linear-gradient(180deg, #f1f6fe 0%, #ffffff 60%);
-}
-
-.strength-card:hover,
-.item-card:hover {
-    background: linear-gradient(180deg, var(--tint-blue) 0%, #ffffff 60%);
-}
-
-/* Link buttons on publication cards. */
-.pub-link:not(.is-disabled) {
-    background: var(--grad-soft);
-}
-
-a.pub-link:hover {
-    background: var(--grad-icon);
-}
-
-/* "Open to work" card: the one call to action on the page, so it gets the
-   full pastel gradient, a gradient border and a solid gradient icon tile. */
-.callout-hire-me {
-    position: relative;
-    background:
-        linear-gradient(120deg, #e4eefc 0%, #eee8fc 55%, #e5f5ee 100%) padding-box,
-        linear-gradient(120deg, rgba(53, 103, 168, 0.55), rgba(106, 90, 205, 0.55), rgba(10, 138, 90, 0.45)) border-box;
-    border: 1px solid transparent;
-    box-shadow: 0 4px 14px rgba(53, 103, 168, 0.10);
-}
-
-.callout-hire-me:hover {
-    border-color: transparent;
-    box-shadow: 0 10px 26px rgba(53, 103, 168, 0.18);
-}
-
-.callout-hire-me .callout-icon {
-    background: var(--grad-icon);
-    color: #fff;
-    box-shadow: 0 4px 10px rgba(53, 103, 168, 0.30);
-}
-
-.callout-hire-me .callout-icon i {
-    color: #fff;
-}
-
-.callout-text {
+    font-family: -apple-system, BlinkMacSystemFont, "SF Pro Text", "SF Pro Display", "Inter",
+        "Helvetica Neue", "PingFang SC", "Hiragino Sans GB", "Microsoft YaHei", sans-serif;
+    -webkit-font-smoothing: antialiased;
+    -moz-osx-font-smoothing: grayscale;
+    background: var(--bg) !important;
     color: var(--ink);
+    letter-spacing: -0.003em;
 }
 
-.callout-text strong {
-    color: var(--brand-deep);
+h1, h2, h3, h4, h5, h6,
+.h1, .h2, .h3, .h4, .h5, .h6 {
+    color: var(--ink);
+    letter-spacing: -0.015em;
 }
 
-/* Navbar: translucent pastel gradient (same blue -> lavender -> mint family as
-   the page) instead of flat white, so it blends with the background. The
-   active/hover pill flips to translucent white so it still stands out. */
+a { color: #0066cc; }
+a:hover { color: #0066cc; text-decoration: underline; }
+.text-muted { color: var(--muted) !important; }
+hr { border-top-color: var(--line); }
+
+::selection { background: rgba(0, 113, 227, 0.18); }
+
+/* --- Navbar: Apple's translucent "glass" bar --- */
 .navbar {
-    background:
-        linear-gradient(90deg,
-            rgba(214, 229, 252, 0.78) 0%,
-            rgba(229, 220, 250, 0.78) 50%,
-            rgba(214, 239, 228, 0.78) 100%) !important;
-    backdrop-filter: blur(16px) saturate(140%);
-    -webkit-backdrop-filter: blur(16px) saturate(140%);
-    border-bottom: 1px solid rgba(53, 103, 168, 0.12);
-    box-shadow: 0 2px 16px rgba(53, 103, 168, 0.08);
+    background: rgba(251, 251, 253, 0.8) !important;
+    backdrop-filter: saturate(180%) blur(20px);
+    -webkit-backdrop-filter: saturate(180%) blur(20px);
+    border-bottom: 1px solid rgba(0, 0, 0, 0.08);
+    box-shadow: none;
+    padding-top: 0.45rem;
+    padding-bottom: 0.45rem;
+}
+
+.navbar::before { display: none; }
+
+.navbar-brand strong {
+    background: none;
+    -webkit-text-fill-color: currentColor;
+    color: var(--ink);
+    font-weight: 600;
+    letter-spacing: -0.02em;
 }
 
 .navbar .nav-link {
-    color: #4b5a6b;
+    color: rgba(0, 0, 0, 0.72);
+    font-size: 0.875rem;
+    border-radius: 999px;
+    background: none;
+    box-shadow: none;
 }
 
-.navbar .nav-link:hover,
+.navbar .nav-link:hover {
+    color: var(--ink);
+    background: none;
+    box-shadow: none;
+}
+
 .navbar .nav-item.active .nav-link {
-    background: rgba(255, 255, 255, 0.75);
-    box-shadow: 0 1px 4px rgba(53, 103, 168, 0.10);
+    color: var(--ink);
+    font-weight: 600;
+    background: rgba(0, 0, 0, 0.05);
+    box-shadow: none;
 }
 
 .navbar .lang-toggle,
 .navbar-toggler {
-    background-color: rgba(255, 255, 255, 0.7);
-    border-color: rgba(53, 103, 168, 0.15);
+    background-color: rgba(0, 0, 0, 0.05);
+    border-color: transparent;
 }
 
-/* The expanded mobile menu overlays content, so it needs an opaque version. */
+.lang-toggle-label { color: var(--muted); }
+
+.lang-toggle-label.lang-toggle-active {
+    background-color: #fff;
+    color: var(--ink);
+    font-weight: 600;
+    box-shadow: 0 1px 3px rgba(0, 0, 0, 0.12);
+}
+
 @media (max-width: 767.98px) {
     .navbar .navbar-collapse.show,
     .navbar .navbar-collapse.collapsing {
-        background: linear-gradient(90deg, #dce8fb 0%, #e8e0fa 50%, #dcf0e6 100%);
+        background: rgba(251, 251, 253, 0.98);
     }
 }
 
-/* Content cards (Education/Experience/Awards, News, More page, blog posts):
-   a lighter version of the hero's pastel corner washes instead of flat white.
-   !important is needed to beat Bootstrap's .bg-white utility. */
-.card.bg-white:not(.profile-hero),
+/* --- Surfaces: plain white cards, no hairline, soft diffuse shadow --- */
+.card,
+.card.bg-white,
 .bg-white.rounded-xl {
-    background:
-        radial-gradient(circle at 0% 0%, rgba(150, 190, 245, 0.20), transparent 40%),
-        radial-gradient(circle at 100% 0%, rgba(190, 170, 245, 0.16), transparent 38%),
-        radial-gradient(circle at 50% 100%, rgba(150, 220, 190, 0.12), transparent 50%),
-        linear-gradient(165deg, #f7f9fe 0%, #f9f7fe 50%, #f6fbf8 100%) !important;
+    background: #fff !important;
+    border: none !important;
+    border-radius: var(--radius) !important;
+    box-shadow: var(--shadow-sm) !important;
 }
 
-/* Header bands inside those cards sit on the wash, so keep them transparent at
-   the right end instead of fading to solid white. */
+.card:hover,
+.bg-white.rounded-xl:hover { border-color: transparent !important; }
+
+.rounded-xl { border-radius: var(--radius) !important; }
+
+.border-gray,
+.border-bottom,
+.border-top { border-color: var(--line) !important; }
+
+/* --- Headings --- */
+h2.pt-4 {
+    font-size: 1.75rem;
+    font-weight: 700;
+    letter-spacing: -0.025em;
+    color: var(--ink);
+}
+
+h2.pt-4::before { display: none; }
+
+.section-title { color: var(--ink); font-weight: 600; letter-spacing: -0.015em; }
+
+.section-title > i {
+    width: auto;
+    height: auto;
+    background: none;
+    border-radius: 0;
+    color: var(--brand) !important;
+    font-size: 1rem;
+}
+
 h5.section-title.border-bottom,
-h6.section-title.border-bottom {
-    background: linear-gradient(90deg, rgba(214, 229, 252, 0.65) 0%, rgba(229, 220, 250, 0.45) 45%, transparent 100%);
+h6.section-title.border-bottom { background: none; }
+
+.subsection-title { border-bottom-color: var(--line); }
+.subsection-title::after { display: none; }
+
+.list-row::before { display: none; }
+.list-row:hover { background-color: rgba(0, 0, 0, 0.02); }
+
+#navbar-year .nav-link { color: var(--muted); }
+#navbar-year .nav-link.active { color: var(--ink); border-left-color: var(--ink); }
+
+/* --- Hero --- */
+.profile-hero { background: #fff !important; }
+
+.profile-name {
+    font-weight: 700 !important;
+    font-size: 3rem;
+    letter-spacing: -0.035em;
+    line-height: 1.08;
+}
+
+.profile-name > .lang-en,
+.profile-name > .lang-zh {
+    background: none;
+    -webkit-text-fill-color: currentColor;
+    color: var(--ink);
+}
+
+.profile-name small {
+    -webkit-text-fill-color: currentColor;
+    color: var(--muted);
+    font-weight: 500;
+}
+
+@media (max-width: 575.98px) {
+    .profile-name { font-size: 2.2rem; }
+}
+
+.profile-focus {
+    margin: 0.35rem 0 0.75rem;
+    font-size: 1.3rem;
+    font-weight: 600;
+    letter-spacing: -0.015em;
+    color: var(--muted);
+}
+
+.profile-focus i { color: var(--brand); font-size: 1.05rem; opacity: 1; }
+
+.profile-portrait {
+    border: none;
+    border-radius: 14px !important;
+    box-shadow: var(--shadow-md);
+}
+
+.highlight-pill {
+    background: var(--fill);
+    border: none;
+    color: var(--ink);
+    padding: 0.32rem 0.85rem;
+    font-size: 0.82rem;
+}
+
+.highlight-pill i,
+.highlight-pill strong { color: var(--brand); }
+
+/* --- Strength tiles: grey "bento" tiles on the white hero, one system colour each --- */
+.strength-card,
+.strength-card:hover {
+    background: var(--fill);
+    border: none;
+    border-radius: var(--radius);
+    padding: 1.2rem 1.25rem;
+}
+
+.strength-card:hover {
+    transform: translateY(-3px);
+    box-shadow: var(--shadow-md);
+    background: #fff;
+}
+
+.strength-icon {
+    width: 36px;
+    height: 36px;
+    border-radius: 10px;
+    background: var(--brand);
+    color: #fff;
+}
+
+.strength-purple .strength-icon { background: var(--apple-purple); }
+.strength-green .strength-icon  { background: var(--apple-green); }
+
+.strength-body { color: #424245; }
+.strength-title { font-size: 1.02rem; letter-spacing: -0.015em; }
+.strength-stat { color: var(--ink); font-weight: 700; border-bottom-color: var(--line); border-bottom-style: solid; }
+.strength-points li::before { background-color: var(--muted); opacity: 0.5; }
+
+/* --- "Open to work": the one tinted surface on the page --- */
+.callout-hire-me,
+.callout-hire-me:hover {
+    background: var(--brand-soft);
+    border: none;
+    border-radius: var(--radius);
+    box-shadow: none;
+    padding: 1rem 1.25rem;
+}
+
+.callout-hire-me:hover { transform: translateY(-3px); box-shadow: var(--shadow-md); }
+
+.callout-hire-me .callout-icon {
+    width: 36px;
+    height: 36px;
+    border-radius: 50%;
+    background: var(--brand);
+    color: #fff;
+    box-shadow: none;
+}
+
+.callout-hire-me .callout-icon i { color: #fff; }
+.callout-text { color: var(--ink); }
+.callout-text strong { color: var(--brand); }
+
+/* --- Item cards (publications / projects / blog) --- */
+.item-card-list { gap: 1.25rem; }
+
+.item-card,
+.item-card:hover {
+    background: #fff;
+    border: none;
+    border-radius: var(--radius);
+}
+
+.item-card { box-shadow: var(--shadow-sm); }
+.item-card:hover { transform: translateY(-3px); box-shadow: var(--shadow-md); }
+
+.pub-card { padding: 1.35rem; gap: 1.5rem; }
+
+.pub-thumb img,
+.pub-thumb svg {
+    border: none;
+    border-radius: var(--radius-sm);
+    background-color: #fff;
+    box-shadow: 0 0 0 1px rgba(0, 0, 0, 0.06);
+}
+
+.pub-card:hover .pub-thumb img { transform: scale(1.02); box-shadow: 0 0 0 1px rgba(0, 0, 0, 0.06); }
+
+.pub-thumb svg.bubble-visual-hash { background-color: var(--fill); }
+
+.pub-venue { color: var(--muted); font-size: 0.75rem; letter-spacing: 0.04em; text-transform: uppercase; }
+.pub-venue .badge-publication { text-transform: none; }
+
+.pub-title { font-size: 1.15rem; letter-spacing: -0.015em; }
+.pub-title a { color: var(--ink); }
+.pub-title a:hover { color: var(--brand); text-decoration: none; }
+.pub-authors { color: #424245; }
+.pub-abstract { color: var(--muted); }
+
+.pub-link,
+.pub-link:not(.is-disabled) {
+    background: var(--fill);
+    border: none;
+    color: #0066cc;
+    font-weight: 500;
+    padding: 0.32rem 0.9rem;
+}
+
+a.pub-link:hover {
+    background: var(--brand);
+    color: #fff;
+    text-decoration: none;
+}
+
+.pub-link.is-disabled { background: var(--fill); color: #a1a1a6; }
+
+.item-card h5 a.text-dark:hover { color: var(--brand) !important; }
+
+/* --- Chips & badges --- */
+.badge-publication.badge-danger,
+.badge-publication.badge-info,
+.badge-publication.badge-warning { background-color: var(--brand); color: #fff; }
+
+.badge-publication.badge-primary { background-color: rgba(0, 113, 227, 0.16); color: var(--brand-deep); }
+
+.badge-publication.badge-secondary,
+.badge-publication.badge-success { background-color: var(--fill); color: var(--muted); }
+
+.badge-light { background-color: var(--fill); color: var(--muted); }
+
+.tech-chip { border-color: rgba(0, 0, 0, 0.14); color: var(--ink); font-weight: 500; }
+
+.project-icon-fallback { background: var(--fill); color: var(--brand); }
+
+.btn-outline-primary { color: var(--brand); border-color: var(--brand); }
+.btn-outline-primary:hover { background-color: var(--brand); border-color: var(--brand); }
+
+/* --- Footer --- */
+.footer { color: var(--muted); font-size: 0.75rem; }
+
+/* Respect users who turn off motion in system settings. */
+@media (prefers-reduced-motion: reduce) {
+    .item-card:hover,
+    .strength-card:hover,
+    .callout-hire-me:hover,
+    .pub-card:hover .pub-thumb img { transform: none; }
+}
+
+/* --- Motion: every surface shares one shadow + lift recipe --- */
+.card,
+.bg-white.rounded-xl,
+.item-card,
+.strength-card,
+.callout-hire-me,
+.highlight-pill,
+.pub-link,
+.profile-portrait,
+.pub-thumb img,
+.navbar .nav-link,
+.lang-toggle-label {
+    transition: transform var(--ease), box-shadow var(--ease), background-color var(--ease), color var(--ease);
+}
+
+/* Big content cards (hero, Education/Experience, News, More page) lift gently. */
+.card:hover,
+.bg-white.rounded-xl:hover {
+    transform: translateY(-2px);
+    box-shadow: var(--shadow-md) !important;
+}
+
+/* Smaller cards lift a little further, plus a deeper shadow. */
+.item-card:hover,
+.strength-card:hover,
+.callout-hire-me:hover {
+    transform: translateY(-4px);
+    box-shadow: var(--shadow-md);
+}
+
+/* Strength tiles and the callout sit inside the hero card; give them a resting
+   shadow so the hover shadow reads as depth rather than appearing from nothing. */
+.strength-card,
+.callout-hire-me { box-shadow: 0 1px 2px rgba(0, 0, 0, 0.03); }
+
+.highlight-pill:hover {
+    transform: translateY(-1px);
+    background: #fff;
+    box-shadow: 0 2px 10px rgba(0, 0, 0, 0.10);
+}
+
+.pub-link:not(.is-disabled):hover {
+    transform: translateY(-1px);
+    box-shadow: 0 4px 12px rgba(0, 113, 227, 0.30);
+}
+
+.profile-portrait:hover {
+    transform: scale(1.02);
+    box-shadow: 0 8px 16px rgba(0, 0, 0, 0.08), 0 24px 48px rgba(0, 0, 0, 0.16);
+}
+
+.pub-card:hover .pub-thumb img {
+    transform: scale(1.03);
+    box-shadow: 0 0 0 1px rgba(0, 0, 0, 0.06), 0 8px 20px rgba(0, 0, 0, 0.10);
+}
+
+.navbar.navbar-scrolled { box-shadow: 0 1px 12px rgba(0, 0, 0, 0.06); }
+
+@media (prefers-reduced-motion: reduce) {
+    .card:hover,
+    .bg-white.rounded-xl:hover,
+    .item-card:hover,
+    .strength-card:hover,
+    .callout-hire-me:hover,
+    .highlight-pill:hover,
+    .pub-link:hover,
+    .profile-portrait:hover,
+    .pub-card:hover .pub-thumb img { transform: none; }
 }
