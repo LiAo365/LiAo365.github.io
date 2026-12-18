@@ -1,0 +1,37 @@
+{%- assign item = include.item -%}
+{%- assign d = include.index | modulo: 4 -%}
+{%- include widgets/paper_key.html slug=item.slug -%}
+<article class="pub reveal reveal-d{{ d }}{% if paper_key != '' %} is-clickable{% endif %}"{% if paper_key != '' %} data-paper="{{ paper_key }}"{% endif %}>
+    <div class="pub-image">
+        {%- if item.cover -%}
+        <img src="{{ item.cover | relative_url }}" alt="{{ item.title }}" loading="lazy">
+        {%- else -%}
+        <svg class="bubble-visual-hash" data-bubble-visual-hash="{{ item.id }}" viewBox="0 0 300 200"></svg>
+        {%- endif -%}
+        {%- if paper_key != '' %}<button type="button" class="pub-open" data-paper="{{ paper_key }}" aria-label="{{ site.data.papers[paper_key].abbr }}: details"><i class="fas fa-circle-info"></i><span class="lang-en">Details</span><span class="lang-zh">详情</span></button>{% endif %}
+    </div>
+    <div class="pub-tile-body">
+        <div class="pub-tile-venue">
+            <span class="venue-short">{{ item.pub_short | default: item.pub }} <span class="venue-year">{{ item.pub_date }}</span></span>
+            {%- if item.pub_last %}<span class="venue-rank">{{ item.pub_last }}</span>{% endif %}
+        </div>
+        <div class="venue-full">{{ item.pub }}</div>
+        <h3>{% if paper_key != '' %}<span class="pub-abbr">{{ site.data.papers[paper_key].abbr }}</span> {% endif %}{% include widgets/pub_title.html item=item %}</h3>
+        <p class="pub-tile-authors">{% include widgets/author_list.html authors=item.authors %}</p>
+        <p class="pub-tile-abstract">{% include widgets/pub_abstract.html item=item %}</p>
+        {%- if item.links %}
+        <div class="pub-tile-links">
+            {%- for link in item.links %}
+            {%- if link[1].url -%}{%- assign url = link[1].url -%}{%- else -%}{%- assign url = link[1] -%}{%- endif -%}
+            {%- assign lk = link[0] | downcase -%}
+            {%- include widgets/link_icon.html k=lk u=url -%}
+            {%- if url == "" or url == nil -%}
+            <span class="is-disabled"><i class="{{ icon }}"></i>{{ link[0] }} <i class="fas fa-clock"></i></span>
+            {%- else -%}
+            <a href="{{ url }}" target="_blank"><i class="{{ icon }}"></i>{{ link[0] }}</a>
+            {%- endif -%}
+            {%- endfor %}
+        </div>
+        {%- endif %}
+    </div>
+</article>

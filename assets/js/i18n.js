@@ -14,6 +14,10 @@
         html.setAttribute('lang', lang === 'zh' ? 'zh-CN' : 'en');
     }
 
+    // ?lang=zh or ?lang=en in the URL selects (and remembers) a language.
+    var urlLang = (location.search.match(/[?&]lang=(zh|en)\b/) || [])[1];
+    if (urlLang) { try { localStorage.setItem(STORAGE_KEY, urlLang); } catch (e) {} }
+
     function currentLang() {
         var stored = localStorage.getItem(STORAGE_KEY);
         return stored === 'zh' || stored === 'en' ? stored : DEFAULT_LANG;

@@ -4,7 +4,7 @@ title_zh:       "内容感知的可解释性路面病害检测模型"
 date:           2024-01-01 00:01:00 +0800
 selected:       false
 pub:            "Journal of Computer Research and Development (计算机研究与发展)"
-pub_short:      "CRAD (计算机研究与发展)"
+pub_short:      "CRAD（计算机研究与发展）"
 pub_last:       ' <span class="badge badge-pill badge-publication badge-warning">CCF Chinese T1</span>'
 pub_date:       "2024"
 abstract: >-

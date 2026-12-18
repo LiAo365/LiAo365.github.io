@@ -17,10 +17,12 @@
     {% endif %}
 {% endfor %}
 
-<article class="item-card pub-card">
+{%- assign first_author = item.authors | first | replace: "*", "" | replace: "#", "" -%}
+{%- include widgets/paper_key.html slug=item.slug -%}
+<article class="item-card pub-card spotlight reveal{% if first_author == 'Ao Li' %} is-first-author{% endif %}" id="{{ item.slug }}" data-first="{% if first_author == 'Ao Li' %}1{% else %}0{% endif %}" data-ccfa="{% if item.pub_last contains 'CCF-A' %}1{% else %}0{% endif %}">
     <div class="pub-thumb">
         {%- if item.cover -%}
-        <a href="{{ item.cover | relative_url }}" target="_blank" title="{{ item.title }}">
+        <a href="{{ item.cover | relative_url }}" target="_blank" {% if paper_key != '' %}data-paper="{{ paper_key }}" class="has-details" title="Details" aria-label="{{ site.data.papers[paper_key].abbr }}: details"{% else %}title="Open figure"{% endif %}>
             <img data-src="{{ item.cover | relative_url }}" alt="{{ item.title }}" class="lazy" src="{{ '/assets/images/empty_300x200.png' | relative_url }}">
         </a>
         {%- else -%}
@@ -30,9 +32,11 @@
 
     <div class="pub-body">
         <div class="pub-venue" title="{{ item.pub }}">
+            {%- if first_author == 'Ao Li' %}<span class="first-author-badge"><i class="fas fa-pen-nib"></i><span class="lang-en">First author</span><span class="lang-zh">第一作者</span></span>{% endif %}
             <span class="pub-venue-name">{{ item.pub_pre }}{{ item.pub_short | default: item.pub }}{{ item.pub_post }} {{ item.pub_date }}</span>{{ item.pub_last }}
             <span data-semantic-scholar-id="{{ item.semantic_scholar_id }}"></span>
         </div>
+        <div class="venue-full">{{ item.pub }}</div>
 
         <h5 class="pub-title">
             {%- if first_link_url -%}<a href="{{ first_link_url }}" target="_blank">{% include widgets/pub_title.html item=item %}</a>{%- else -%}{% include widgets/pub_title.html item=item %}{%- endif -%}
@@ -43,19 +47,20 @@
 
         {% include widgets/keyword_tags.html items=item.keywords %}
 
-        {% if item.links %}
         <div class="pub-links">
+            {%- if paper_key != '' %}<button type="button" class="pub-link pub-link-details" data-paper="{{ paper_key }}"><i class="fas fa-circle-info"></i><span class="lang-en">Details</span><span class="lang-zh">详情</span></button>{% endif %}
+        {% if item.links %}
             {% for link in item.links %}
             {%- if link[1].url -%}{%- assign url = link[1].url -%}{%- assign target = link[1].target -%}{%- else -%}{%- assign url = link[1] -%}{%- assign target = "_blank" -%}{%- endif -%}
             {%- assign key = link[0] | downcase -%}
-            {%- if key == "code" -%}{%- assign icon = "fab fa-github" -%}{%- elsif key == "paper" or key == "pdf" -%}{%- assign icon = "fas fa-file-alt" -%}{%- else -%}{%- assign icon = "fas fa-link" -%}{%- endif -%}
+            {%- include widgets/link_icon.html k=key u=url -%}
             {%- if url == "" or url == nil -%}
-            <span class="pub-link is-disabled"><i class="{{ icon }}"></i>{{ link[0] }} · {% include i18n.html key="coming_soon" %}</span>
+            <span class="pub-link is-disabled" title="Coming soon"><i class="{{ icon }}"></i>{{ link[0] }} <i class="fas fa-clock"></i></span>
             {%- else -%}
             <a class="pub-link" target="{{ target }}" href="{{ url }}"><i class="{{ icon }}"></i>{{ link[0] }}</a>
             {%- endif -%}
             {% endfor %}
-        </div>
         {% endif %}
+        </div>
     </div>
 </article>

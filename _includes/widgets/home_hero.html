@@ -1,0 +1,48 @@
+{%- comment -%}
+  First screen: research vision, who I am, and results (single column).
+  Text: _data/profile.yml (hero_*).
+{%- endcomment -%}
+{%- assign p = site.data.profile -%}
+{%- if p.gscholar contains 'scholar.google' -%}
+{%- assign gscholar_url = p.gscholar -%}
+{%- else -%}
+{%- assign gscholar_url = 'https://scholar.google.com/citations?user=' | append: p.gscholar -%}
+{%- endif -%}
+<header class="hero" id="top">
+    <canvas class="hero-canvas" aria-hidden="true"></canvas>
+    <div class="hero-inner">
+        <div class="hero-text">
+            <div class="hero-badges reveal">
+                <div class="hero-badge">
+                    <span class="dot"></span>
+                    <span class="lang-en">{{ p.hero_badge }}</span><span class="lang-zh">{{ p.hero_badge_zh }}</span>
+                </div>
+                <a class="hire-badge hero-hire" href="#contact"><span class="hire-dot" aria-hidden="true"></span>{% include i18n.html key="hire_badge" %}</a>
+            </div>
+            <h1 class="hero-title reveal reveal-d1">
+                <span class="lang-en">{{ p.hero_title }} <span class="gradient-text">{{ p.hero_title_grad }}</span> {{ p.hero_title_after }}</span>
+                <span class="lang-zh">{{ p.hero_title_zh }}<span class="gradient-text">{{ p.hero_title_grad_zh }}</span>{{ p.hero_title_after_zh }}</span>
+            </h1>
+            <p class="hero-sub reveal reveal-d2">
+                <span class="lang-en">{{ p.hero_sub }}</span><span class="lang-zh">{{ p.hero_sub_zh }}</span>
+            </p>
+            <div class="hero-cta reveal reveal-d3">
+                <a class="btn-theme btn-primary-grad" href="#research"><i class="fas fa-flask"></i>{% include i18n.html key="explore_research" %}</a>
+                <a class="btn-theme btn-ghost" href="{{ gscholar_url }}" target="_blank"><i class="fab fa-google-scholar"></i>{% include i18n.html key="google_scholar" %}</a>
+                <a class="btn-theme btn-ghost btn-icon" href="https://github.com/{{ p.github }}" target="_blank" aria-label="GitHub"><i class="fab fa-github"></i></a>
+                <a class="btn-theme btn-ghost btn-icon" href="mailto:{{ p.email | encode_email }}" aria-label="Email"><i class="fas fa-envelope"></i></a>
+            </div>
+            <div class="hero-stats reveal reveal-d0">
+                {%- for st in p.hero_stats %}
+                <a class="stat" href="{{ st.url | relative_url }}">
+                    <div class="stat-num gradient-text">{% if st.num == 'auto_pubs' %}{{ site.publications | size }}{% else %}{{ st.num }}{% endif %}</div>
+                    <div class="stat-lbl">{% include i18n.html key=st.key %}</div>
+                    <i class="fas fa-arrow-right stat-go"></i>
+                </a>
+                {%- endfor %}
+            </div>
+        </div>
+
+    </div>
+    <a class="hero-scroll" href="#research" aria-label="Scroll down"><i class="fas fa-chevron-down"></i></a>
+</header>

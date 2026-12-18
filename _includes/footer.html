@@ -1,9 +1,20 @@
-<footer class="footer py-3 mt-5 small">
-    <div class="{% if page.container_class %}{{ page.container_class }}{% else %}container-lg{% endif %}">
-        <div class="text-center text-muted" style="padding-top: 1.5rem;">
-            <span><i>{% include i18n.html key="last_updated" %} {{ "now" | date: "%b %Y" }}</i></span>
-            <span class="mx-2">·</span>
-            <span>{{ site.data.display.footer_text }}</span>
-        </div>
+<footer class="site-footer">
+    <div class="site-footer-inner">
+        <span class="site-footer-name">
+            <span class="lang-en">{{ site.data.profile.primary_name }}</span><span class="lang-zh">{{ site.data.profile.primary_name_zh | default: site.data.profile.primary_name }}</span>
+            &middot; {{ "now" | date: "%Y" }}
+        </span>
+        {%- assign pf = site.data.profile -%}
+        <span class="site-footer-links">
+            <a href="mailto:{{ pf.email | encode_email }}" aria-label="Email"><i class="fas fa-envelope"></i></a>
+            <a href="https://scholar.google.com/citations?user={{ pf.gscholar }}" target="_blank" aria-label="Google Scholar"><i class="fab fa-google-scholar"></i></a>
+            <a href="https://github.com/{{ pf.github }}" target="_blank" aria-label="GitHub"><i class="fab fa-github"></i></a>
+            <a href="https://orcid.org/{{ pf.orcid }}" target="_blank" aria-label="ORCID"><i class="fab fa-orcid"></i></a>
+            <a href="#" class="to-top" aria-label="Back to top" onclick="window.scrollTo({top:0,behavior:'smooth'});return false;"><i class="fas fa-arrow-up"></i></a>
+        </span>
+        <span class="site-footer-meta">
+            <span class="lang-en">{{ site.data.i18n.en.last_updated }} {{ "now" | date: "%b %Y" }}</span><span class="lang-zh">{{ site.data.i18n.zh.last_updated }}{{ "now" | date: "%Y.%m" }}</span>
+            <span class="mx-2">&middot;</span>{{ site.data.display.footer_text }}
+        </span>
     </div>
 </footer>

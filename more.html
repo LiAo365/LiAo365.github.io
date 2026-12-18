@@ -4,13 +4,14 @@ title : More
 navbar_title: More
 ---
 
+<div class="page-head">{% include widgets/section_head.html tag="tag_more_page" title="more_title" lead="more_lead" %}</div>
+
 <div class="row">
     <div class="col-12 col-lg-8">
-        <h2 class="pt-4">{% include i18n.html key="more" %}</h2>
 
         {%- comment -%} Skills {%- endcomment -%}
         {% if site.data.profile.skills %}
-        <div class="my-3 bg-white rounded-xl">
+        <div class="my-3 bg-white rounded-xl theme-box spotlight reveal">
             <h5 class="section-title p-3 mb-0 border-bottom border-gray"><i class="fas fa-code"></i> {% include i18n.html key="skills" %}</h5>
             <div class="p-3">
                 <div class="lang-en">{% include widgets/definition_list.html items=site.data.profile.skills %}</div>
@@ -21,7 +22,7 @@ navbar_title: More
 
         {%- comment -%} Languages {%- endcomment -%}
         {% if site.data.profile.languages %}
-        <div class="my-3 bg-white rounded-xl">
+        <div class="my-3 bg-white rounded-xl theme-box spotlight reveal">
             <h5 class="section-title p-3 mb-0 border-bottom border-gray"><i class="fas fa-language"></i> {% include i18n.html key="languages" %}</h5>
             <div class="p-3">
                 <div class="lang-en">{% include widgets/definition_list.html items=site.data.profile.languages %}</div>
@@ -32,7 +33,7 @@ navbar_title: More
 
         {%- comment -%} Honors & awards {%- endcomment -%}
         {% if site.data.profile.awards %}
-        <div class="my-3 bg-white rounded-xl">
+        <div class="my-3 bg-white rounded-xl theme-box spotlight reveal">
             <h5 class="section-title p-3 mb-0 border-bottom border-gray"><i class="fas fa-award"></i> {% include i18n.html key="honors_awards" %}</h5>
             <div class="p-3">
                 <div class="lang-en">{% include widgets/award_list.html items=site.data.profile.awards %}</div>
@@ -43,11 +44,19 @@ navbar_title: More
     </div>
 
     <div class="col-12 col-lg-4">
-        <div class="sticky-top" style="top: 80px;">
-            <div class="mt-lg-5 pt-lg-4"></div>
-            <div class="my-3 bg-white rounded-xl">
+        <div class="sticky-top" style="top: 92px;">
+            {%- assign p = site.data.profile %}
+            {%- if p.portrait_url %}
+            <div class="more-profile spotlight reveal">
+                <img class="more-portrait" src="{{ p.portrait_url | relative_url }}" alt="{{ p.primary_name }}">
+                <div class="more-profile-name"><span class="lang-en">{{ p.primary_name }}</span><span class="lang-zh">{{ p.primary_name_zh }} <small class="text-muted">{{ p.primary_name }}</small></span></div>
+                <div class="more-profile-pos lang-en">{% for pos in p.positions %}<div>{% if pos.logo %}<img src="{{ pos.logo | relative_url }}" alt="">{% endif %}{{ pos.name }}</div>{% endfor %}</div>
+                <div class="more-profile-pos lang-zh">{% for pos in p.positions_zh %}<div>{% if pos.logo %}<img src="{{ pos.logo | relative_url }}" alt="">{% endif %}{{ pos.name }}</div>{% endfor %}</div>
+            </div>
+            {%- endif %}
+            <div class="my-3 bg-white rounded-xl theme-box spotlight reveal">
                 <h6 class="section-title p-3 mb-0 border-bottom border-gray"><i class="fas fa-link"></i> {% include i18n.html key="elsewhere" %}</h6>
-                <div class="p-3 small d-flex flex-column" style="line-height: 2;">
+                <div class="p-3 d-flex flex-column more-links">
                     {% include widgets/social_links.html %}
                 </div>
             </div>

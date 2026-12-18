@@ -1,0 +1,49 @@
+{%- assign p = site.data.profile -%}
+{%- if p.gscholar contains 'scholar.google' -%}
+{%- assign gscholar_url = p.gscholar -%}
+{%- else -%}
+{%- assign gscholar_url = 'https://scholar.google.com/citations?user=' | append: p.gscholar -%}
+{%- endif -%}
+<section class="theme-section contact" id="contact">
+    <div class="section-head hire-head">
+        <div class="hire-badge reveal"><span class="hire-dot" aria-hidden="true"></span>{% include i18n.html key="hire_badge" %}</div>
+        <h2 class="theme-title reveal reveal-d1">{% include i18n.html key="contact_title" %}</h2>
+        <p class="section-lead reveal reveal-d2">{% include i18n.html key="contact_lead" %}</p>
+    </div>
+    <div class="contact-grid reveal reveal-d3">
+        <a class="contact-card spotlight" href="mailto:{{ p.email | encode_email }}">
+            <span class="contact-icon"><i class="fas fa-envelope"></i></span>
+            <span class="contact-text"><span class="contact-k">{% include i18n.html key="email" %}</span><span class="contact-v">{{ p.email | replace: "@", "(at)" }}</span></span>
+        </a>
+        {%- if p.gscholar %}
+        <a class="contact-card spotlight" href="{{ gscholar_url }}" target="_blank">
+            <span class="contact-icon"><i class="fab fa-google-scholar"></i></span>
+            <span class="contact-text"><span class="contact-k">{% include i18n.html key="google_scholar" %}</span><span class="contact-v">scholar.google.com</span></span>
+        </a>
+        {%- endif %}
+        {%- if p.github %}
+        <a class="contact-card spotlight" href="https://github.com/{{ p.github }}" target="_blank">
+            <span class="contact-icon"><i class="fab fa-github"></i></span>
+            <span class="contact-text"><span class="contact-k">GitHub</span><span class="contact-v">@{{ p.github }}</span></span>
+        </a>
+        {%- endif %}
+        {%- if p.orcid %}
+        <a class="contact-card spotlight" href="https://orcid.org/{{ p.orcid }}" target="_blank">
+            <span class="contact-icon"><i class="fab fa-orcid"></i></span>
+            <span class="contact-text"><span class="contact-k">ORCID</span><span class="contact-v">{{ p.orcid }}</span></span>
+        </a>
+        {%- endif %}
+        {%- if p.wechat_qrcode %}
+        <a class="contact-card spotlight" href="#" data-toggle="modal" data-target="#modal-wechat">
+            <span class="contact-icon"><i class="fab fa-weixin"></i></span>
+            <span class="contact-text"><span class="contact-k">{% include i18n.html key="wechat" %}</span><span class="contact-v"><i class="fas fa-qrcode"></i> {% include i18n.html key="wechat_qr" %}</span></span>
+        </a>
+        {%- endif %}
+        <div class="contact-card spotlight">
+            <span class="contact-icon"><i class="fas fa-location-dot"></i></span>
+            <span class="contact-text"><span class="contact-k">{% include i18n.html key="location" %}</span><span class="contact-v">{% include i18n.html key="location_val" %}</span></span>
+        </div>
+    </div>
+</section>
+
+{% include widgets/wechat_modal.html %}

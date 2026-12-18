@@ -4,6 +4,9 @@ pages:
 - name: Home
   name_zh: 首页
   url: /
+- name: Research
+  name_zh: 研究方向
+  url: /#research
 - name: Publications
   name_zh: 学术论文
   url: /publications

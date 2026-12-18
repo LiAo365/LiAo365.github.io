@@ -4,10 +4,10 @@ title : Projects
 navbar_title: Projects
 ---
 
+<div class="page-head">{% include widgets/section_head.html tag="tag_projects_page" title="projects_title" lead="projects_subtitle" %}</div>
+
 <div class="row">
     <div class="col-12">
-        <h2 class="pt-4">{% include i18n.html key="projects" %}</h2>
-        <p class="text-muted small">{% include i18n.html key="projects_subtitle" %}</p>
 
         <div class="item-card-list">
             {% for item in site.data.projects.projects %}
@@ -16,3 +16,5 @@ navbar_title: Projects
         </div>
     </div>
 </div>
+
+{% include widgets/paper_popovers.html %}

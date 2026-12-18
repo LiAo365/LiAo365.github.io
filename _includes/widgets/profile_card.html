@@ -31,7 +31,7 @@
 
                         {% if site.data.profile.research_focus %}
                         <div class="profile-focus">
-                            <i class="fas fa-shield-alt"></i>
+                            <i class="fas fa-shield-halved"></i>
                             <span class="lang-en">{{ site.data.profile.research_focus }}</span>
                             <span class="lang-zh">{{ site.data.profile.research_focus_zh | default: site.data.profile.research_focus }}</span>
                         </div>
@@ -64,8 +64,8 @@
                         </div>
 
                         {% if site.data.profile.cv_link %}
-                        <a target="_blank" class="lang-en" href="{{ site.data.profile.cv_link | relative_url }}"><i class="fas fa-file-alt"></i> {{ site.data.i18n.en.cv }}</a>
-                        <a target="_blank" class="lang-zh" href="{{ site.data.profile.cv_link_zh | default: site.data.profile.cv_link | relative_url }}"><i class="fas fa-file-alt"></i> {{ site.data.i18n.zh.cv }}</a>
+                        <a target="_blank" class="lang-en" href="{{ site.data.profile.cv_link | relative_url }}"><i class="fas fa-file-lines"></i> {{ site.data.i18n.en.cv }}</a>
+                        <a target="_blank" class="lang-zh" href="{{ site.data.profile.cv_link_zh | default: site.data.profile.cv_link | relative_url }}"><i class="fas fa-file-lines"></i> {{ site.data.i18n.zh.cv }}</a>
                         {% endif %}
                     </div>
                 </div>

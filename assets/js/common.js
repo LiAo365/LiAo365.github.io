@@ -21,11 +21,17 @@ $(function () {
         }
     }
 
-    $('img.lazy, div.lazy:not(.always-load)').Lazy({visibleOnly: true, ...lazyLoadOptions});
-    $('div.lazy.always-load').Lazy({visibleOnly: false, ...lazyLoadOptions});
+    if ($.fn.Lazy) {
+        $('img.lazy, div.lazy:not(.always-load)').Lazy({visibleOnly: true, ...lazyLoadOptions});
+        $('div.lazy.always-load').Lazy({visibleOnly: false, ...lazyLoadOptions});
+    } else {
+        // CDN plugin missing: load lazy images directly so covers still appear.
+        $('img.lazy[data-src]').each(function () { this.src = this.getAttribute('data-src'); });
+    }
 
     $('[data-toggle="tooltip"]').tooltip()
 
+    if (!$.fn.masonry || !$('.grid').length) return; // masonry is only needed on pages with a .grid
     var $grid = $('.grid').masonry({
         "percentPosition": true,
         "itemSelector": ".grid-item",

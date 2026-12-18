@@ -1,0 +1,12 @@
+{%- comment -%}
+  Section heading: mono tag, large title (may contain a .gradient-text span), lead.
+  Usage: {% include widgets/section_head.html tag="tag_news" title="news_title" lead="pubs_lead" %}
+  All three are i18n keys; `lead` is optional.
+{%- endcomment -%}
+<div class="section-head{% if include.center %} is-center{% endif %}">
+    <div class="section-tag reveal">{% include i18n.html key=include.tag %}</div>
+    <h2 class="theme-title reveal reveal-d1">{% include i18n.html key=include.title %}</h2>
+    {%- if include.lead %}
+    <p class="section-lead reveal reveal-d2">{% include i18n.html key=include.lead %}</p>
+    {%- endif %}
+</div>

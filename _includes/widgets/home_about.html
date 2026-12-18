@@ -1,0 +1,54 @@
+{%- assign p = site.data.profile -%}
+<section class="theme-section home-about" id="about">
+    {% include widgets/section_head.html tag="tag_about" title="about_title" %}
+    <div class="about-positions reveal reveal-d1">
+        <div class="lang-en d-contents">{% for pos in p.positions %}<span>{% if pos.logo %}<img src="{{ pos.logo | relative_url }}" alt="">{% else %}<i class="fas fa-user-graduate"></i>{% endif %}{{ pos.name }}</span>{% endfor %}</div>
+        <div class="lang-zh d-contents">{% for pos in p.positions_zh %}<span>{% if pos.logo %}<img src="{{ pos.logo | relative_url }}" alt="">{% else %}<i class="fas fa-user-graduate"></i>{% endif %}{{ pos.name }}</span>{% endfor %}</div>
+    </div>
+    <div class="about-bio reveal reveal-d2">
+        <div class="lang-en">{{ p.short_bio }}</div>
+        <div class="lang-zh">{{ p.short_bio_zh | default: p.short_bio }}</div>
+    </div>
+
+    {%- if p.strengths %}
+    <div class="strength-grid">
+        {%- for c in p.strengths %}
+        {%- assign d = forloop.index | modulo: 4 %}
+        <div class="strength-card reveal reveal-d{{ d }}">
+            <div class="strength-icon"><i class="{{ c.icon }}"></i></div>
+            <div class="strength-body">
+                <div class="strength-title"><span class="lang-en">{{ c.title }}</span><span class="lang-zh">{{ c.title_zh }}</span></div>
+                <div class="strength-stat"><span class="lang-en">{{ c.stat }}</span><span class="lang-zh">{{ c.stat_zh }}</span></div>
+                <ul class="strength-points lang-en">{% for pt in c.points %}<li>{{ pt }}</li>{% endfor %}</ul>
+                <ul class="strength-points lang-zh">{% for pt in c.points_zh %}<li>{{ pt }}</li>{% endfor %}</ul>
+            </div>
+        </div>
+        {%- endfor %}
+    </div>
+    {%- endif %}
+
+    <div class="about-columns">
+        {%- if p.education %}
+        <div class="about-col reveal">
+            <h3 class="about-col-title"><i class="fas fa-graduation-cap"></i>{% include i18n.html key="education" %}</h3>
+            <div class="lang-en">{% include widgets/timeline_list.html items=p.education %}</div>
+            <div class="lang-zh">{% include widgets/timeline_list.html items=p.education_zh suffix="zh" %}</div>
+        </div>
+        {%- endif %}
+        {%- if p.experience %}
+        <div class="about-col reveal reveal-d1">
+            <h3 class="about-col-title"><i class="fas fa-briefcase"></i>{% include i18n.html key="experience" %}</h3>
+            <div class="lang-en">{% include widgets/timeline_list.html items=p.experience %}</div>
+            <div class="lang-zh">{% include widgets/timeline_list.html items=p.experience_zh %}</div>
+        </div>
+        {%- endif %}
+    </div>
+
+    {%- if p.awards %}
+    <div class="about-awards reveal">
+        <h3 class="about-col-title"><i class="fas fa-award"></i>{% include i18n.html key="honors_awards" %}</h3>
+        <div class="lang-en">{% include widgets/award_list.html items=p.awards %}</div>
+        <div class="lang-zh">{% include widgets/award_list.html items=p.awards_zh %}</div>
+    </div>
+    {%- endif %}
+</section>

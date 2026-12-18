@@ -6,12 +6,15 @@ body_attr: >-
   data-spy="scroll" data-target="#navbar-year" data-offset="100"
 ---
 
+
 {% assign blogs_by_year = site.posts | sort: "date" | reverse | group_by_exp: "item", "item.date | date: '%Y'" %}
 
+<div class="page-head">{% include widgets/section_head.html tag="tag_blog_page" title="blog_title" lead="blog_lead" %}</div>
+
 <div class="row">
-    <div class="col-12 col-lg-10">
+    <div class="col-12 {% if blogs_by_year.size > 1 %}col-lg-10{% endif %}">
         {% for year in blogs_by_year %}
-        <h2 class="pt-4" id="year-{{ year.name }}">{{ year.name }}</h2>
+        <h2 class="pt-4 reveal" id="year-{{ year.name }}">{{ year.name }}</h2>
         <div class="item-card-list">
             {% for item in year.items %}
                 {% include widgets/blog_card.html item=item %}
@@ -20,12 +23,14 @@ body_attr: >-
         {% endfor %}
     </div>
 
+    {%- if blogs_by_year.size > 1 %}
     <div class="col-2 d-none d-lg-block">
-        <div id="navbar-year" class="nav nav-pills flex-column sticky-top" style="top: 80px">
+        <div id="navbar-year" class="nav nav-pills flex-column sticky-top">
             {% for year in blogs_by_year %}
             <a class="nav-link d-block" href="#year-{{ year.name }}">{{ year.name }}</a>
             {% endfor %}
         </div>
     </div>
+    {%- endif %}
 
 </div>

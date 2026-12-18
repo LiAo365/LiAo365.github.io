@@ -1,0 +1,157 @@
+# Research section (_includes/widgets/research_section.html) and the evolution
+# map (_includes/widgets/evo_map.html, used in the hero and in this section).
+#
+# Map: x = how composed the system is, y = how much it changes over time.
+# Nodes: single model -> compound system (compose), compound -> evolving
+# (update), and a self-improvement loop on the evolving system.
+# Each theme card names the path it belongs to (`path`), so hovering a card
+# highlights its path on the map and vice versa.
+# Unpublished work is described at the level of directions only.
+
+tag: "Research"
+tag_zh: "研究方向"
+
+title_before: "From single models to self-improving agents, bridged by one principle:"
+title_grad: "trust is measured, never assumed."
+title_zh_before: "从单个模型到自我改进的智能体，贯穿其中的原则是："
+title_zh_grad: "信任要靠度量，不能默认。"
+
+lead: "A model's confidence is a claim about its own output, and like any claim it should be tested before anyone acts on it. I treat every confidence score as a quantity to be checked against what actually happens: first that the answer rests on the right evidence, then that the score is calibrated and its risk bounded by guarantees that hold in finite samples. The same check has to follow the model when it is <strong>wired into tools and agents</strong>, <strong>updated after release</strong>, or <strong>left to improve itself</strong>, because each of these steps breaks an assumption calibration relies on: dependent outputs get counted as independent evidence, a calibration map outlives the model it was fitted to, and the system scores itself on choices it made."
+lead_zh: "模型给出的置信度，说的是它对自己的答案有多大把握；这句话在被采信之前，应当先检验。我的做法是拿置信度和实际结果对照：先检查答案是否依据正确的证据，再校准分数，并用在有限样本下成立的保证约束风险。模型被<strong>接入工具和智能体</strong>、<strong>上线后被更新</strong>，或<strong>自己修改自己</strong>时，同样要检验，因为这三步各自破坏了校准依赖的一条假设：相关的输出被当成独立证据，旧的校准被用在新模型上，系统拿自己挑选的结果给自己打分。"
+
+map_label: "Where AI systems are heading"
+map_label_zh: "AI 系统正在怎样变化"
+map_caption: "Classical calibration and conformal prediction were built for the bottom-left corner: one fixed model. Each coloured path moves away from it and breaks one of their assumptions."
+map_caption_zh: "经典的校准与共形预测是为左下角设计的：一个固定不变的模型。每一条彩色路径都离开这个起点，并使其中一条假设不再成立。"
+
+# Text used inside the SVG map.
+map:
+  x_axis: "composition"
+  x_axis_zh: "组合程度"
+  y_axis: "change over time"
+  y_axis_zh: "随时间的变化"
+  nodes:
+    single: ["Single model", "单个模型"]
+    updated: ["Updated model", "被更新的模型"]
+    compound: ["Compound system", "组合系统"]
+    evolving: ["Evolving system", "演化中的系统"]
+    agents: ["multi-agent", "多智能体"]
+  paths:
+    compose: ["compose", "组合"]
+    update: ["update", "更新"]
+    improve: ["self-improve", "自我改进"]
+  breaks:
+    compose: ["outputs are independent evidence", "各输出是独立证据"]
+    update: ["calibrate once, use forever", "校准一次，长期有效"]
+    improve: ["the score ignores what was chosen", "分数与系统的选择无关"]
+  legend:
+    published: ["published", "已发表"]
+    review: ["under review", "在审"]
+    ongoing: ["in progress", "进行中"]
+  single_note: ["5 published + 1 under review", "5 篇已发表 + 1 篇在审"]
+  subtitles:
+    single: ["evidence grounding · uncertainty quantification", "依据可靠 · 不确定性量化"]
+    compound: ["model + tools, memory, verifiers, agents", "模型 + 工具、记忆、验证器、智能体"]
+    evolving: ["updates · self-improvement", "持续更新 · 自我改进"]
+  single_rows:
+    - en: "Reliable evidence"
+      zh: "依据可靠"
+      papers: [edce, epsr, secd]
+    - en: "Quantified uncertainty"
+      zh: "不确定性可量化"
+      papers: [numd, cord, conftg]
+
+themes:
+- key: grounding
+  path: single
+  icon: fas fa-crosshairs
+  title: Answers that rest on the right evidence
+  title_zh: 让答案依据正确的证据
+  text: A confident answer is only worth checking if it rests on the event rather than on context or language habits. I locate where the shortcut enters (a confounder, a misaligned feature space, a language prior) and remove it at that point, without adding parameters or retraining the model.
+  text_zh: 答案若依据的是上下文或语言习惯，而不是事件本身，它的置信度也就无从谈起。我先找出捷径从哪里进入模型（混杂因子、未对齐的表征、语言先验），再在那里把它消除，不增加参数，也不重新训练模型。
+  tags:
+  - backdoor adjustment
+  - bipartite random walks
+  - entropy-weighted contrastive decoding
+  tags_zh:
+  - 后门调整
+  - 二分图随机游走
+  - 熵加权对比解码
+  papers:
+  - edce
+  - epsr
+  - secd
+- key: uq
+  path: single
+  icon: fas fa-shield-halved
+  title: Confidence with a guarantee attached
+  title_zh: 附带保证的置信度
+  text: A generative model already holds a distribution over its answers; greedy decoding throws it away. I recover it by sampling and turn it into decisions under an explicit loss, quality scores calibrated against real outcomes, and intervals whose expected recall is guaranteed in finite samples, all on a frozen model.
+  text_zh: 生成式模型本来就给出了答案的分布，贪心解码把它丢掉了。我通过采样把这个分布找回来，再据此按明确的损失做决策，按实际结果校准质量分数，并给出期望召回在有限样本下有保证的区间。模型本身保持冻结。
+  tags:
+  - Bayes decision
+  - isotonic calibration
+  - conformal risk control
+  tags_zh:
+  - 贝叶斯决策
+  - 保序校准
+  - 共形风险控制
+  papers:
+  - numd
+  - cord
+  - conftg
+- key: compose
+  path: compose
+  icon: fas fa-diagram-project
+  status: ongoing
+  title: Many components, one honest confidence
+  title_zh: 多个组件，一个可信的置信度
+  text: When tools, memory, verifiers and agents feed one answer, they are not independent witnesses. I am working on how to count votes, hand-offs and tool outputs for the evidence they actually carry, given how the components read each other.
+  text_zh: 工具、记忆、验证器和多个智能体共同给出一个答案时，它们并不是彼此独立的证人。我正在研究，在组件相互读取输出的情况下，如何让投票、交接汇报和工具结果只按其真正携带的证据计入置信度。
+  tags:
+  - exchangeability
+  - signal detection
+  - latent-class models
+  tags_zh:
+  - 可交换性
+  - 信号检测
+  - 隐类模型
+- key: update
+  path: update
+  icon: fas fa-code-branch
+  title: Reliability that survives an update
+  title_zh: 经得起更新的可靠性
+  text: Swapping a planner or tool can add errors that overall accuracy hides. Treating the agent before the swap as an executable counterfactual splits the risk into answers that agree with it, governed by the original agent's reliability, and answers that do not, scored by how often past recompositions fixed or introduced errors. No new labels are needed.
+  text_zh: 替换智能体的规划模型或工具，可能带来被整体准确率掩盖的新错误。把替换前的智能体当作可执行的反事实，风险分成两项：与它一致的答案由原智能体的可靠性决定，不一致的答案则看以往重组中纠正错误与引入错误的比例。整个过程不需要标注新答案。
+  tags:
+  - potential outcomes
+  - risk decomposition
+  - executable counterfactuals
+  tags_zh:
+  - 潜在结果
+  - 风险分解
+  - 可执行反事实
+  papers:
+  - art
+- key: improve
+  path: improve
+  icon: fas fa-arrows-spin
+  status: ongoing
+  title: Self-improvement that keeps confidence calibrated
+  title_zh: 自我改进中不失真的置信度
+  text: An agent that picks its own edits, stopping time and judge is selecting, and every selection biases the score it reads afterwards. My ongoing work makes reliability an acceptance test alongside accuracy, using proper scoring rules and optional-stopping arguments.
+  text_zh: 智能体自己挑选修改、停止时刻和评判者，这些都是选择，而选择会让随后读到的分数带上偏差。我正在研究如何借助适当评分规则和可选停止定理，把可靠性和准确率并列为接受修改的标准。
+  tags:
+  - selection effects
+  - proper scoring rules
+  - optional stopping
+  tags_zh:
+  - 选择效应
+  - 适当评分规则
+  - 可选停止
+
+earlier: >-
+  <strong>Earlier work</strong> on robust visual and video recognition: domain adaptation and distillation for
+  road-damage detection, uncertainty-guided test prioritization, and weakly‑ and few‑shot‑supervised action
+  localization (T‑ITS'22/'23, APSEC'24, ESWA'25, InfoSci'25).
+earlier_zh: "<strong>早期工作</strong>关注鲁棒的视觉与视频识别：路面病害检测中的域自适应与知识蒸馏、基于不确定性的测试用例优先级排序，以及弱监督与小样本条件下的动作定位（T‑ITS'22/'23、APSEC'24、ESWA'25、InfoSci'25）。"

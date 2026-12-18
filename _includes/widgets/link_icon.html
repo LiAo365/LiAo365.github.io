@@ -1,0 +1,10 @@
+{%- comment -%}Sets `icon` for a paper link. Params: k (link name, lowercased), u (url).{%- endcomment -%}
+{%- assign _u = include.u | downcase -%}
+{%- if include.k == "code" -%}{%- if _u contains "github.com" -%}{%- assign icon = "fab fa-github" -%}{%- else -%}{%- assign icon = "fas fa-code" -%}{%- endif -%}
+{%- elsif include.k == "pdf" -%}{%- assign icon = "fas fa-file-pdf" -%}
+{%- elsif include.k == "paper" -%}{%- if _u contains ".pdf" -%}{%- assign icon = "fas fa-file-pdf" -%}{%- else -%}{%- assign icon = "fas fa-file-lines" -%}{%- endif -%}
+{%- elsif include.k == "project" -%}{%- assign icon = "fas fa-globe" -%}
+{%- elsif include.k == "video" -%}{%- assign icon = "fas fa-circle-play" -%}
+{%- elsif include.k == "slides" -%}{%- assign icon = "fas fa-person-chalkboard" -%}
+{%- elsif include.k == "poster" -%}{%- assign icon = "fas fa-image" -%}
+{%- else -%}{%- assign icon = "fas fa-link" -%}{%- endif -%}

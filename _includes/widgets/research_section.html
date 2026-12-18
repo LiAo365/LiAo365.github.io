@@ -1,0 +1,72 @@
+{%- comment -%}
+  Homepage research section. Content: _data/research.yml.
+  Title + lead, the evolution map with a key, then theme cards. Cards and map
+  paths share data-path, so hovering one highlights the other (theme.js).
+{%- endcomment -%}
+{%- assign r = site.data.research -%}
+{%- assign m = r.map -%}
+<section id="research" class="theme-section research-section">
+    <div class="section-tag reveal"><span class="lang-en">{{ r.tag }}</span><span class="lang-zh">{{ r.tag_zh }}</span></div>
+    <h2 class="theme-title reveal reveal-d1">
+        <span class="lang-en">{{ r.title_before }} <span class="gradient-text">{{ r.title_grad }}</span></span>
+        <span class="lang-zh">{{ r.title_zh_before }}<span class="gradient-text">{{ r.title_zh_grad }}</span></span>
+    </h2>
+    <p class="section-lead reveal reveal-d2"><span class="lang-en">{{ r.lead }}</span><span class="lang-zh">{{ r.lead_zh }}</span></p>
+
+    <div class="evo-figure reveal">
+        <div class="evo-figure-head">
+            <div class="evo-key-label"><i class="fas fa-route"></i><span class="lang-en">{{ r.map_label }}</span><span class="lang-zh">{{ r.map_label_zh }}</span></div>
+            <p class="evo-key-caption"><span class="lang-en">{{ r.map_caption }}</span><span class="lang-zh">{{ r.map_caption_zh }}</span></p>
+            <ul class="evo-key-list">
+                {%- assign keys = "compose,update,improve" | split: "," %}
+                {%- assign cols = "#2a9d8f,#6a5acd,#c0772b" | split: "," %}
+                {%- assign icons = "fa-diagram-project,fa-code-branch,fa-arrows-spin" | split: "," %}
+                {%- for k in keys %}
+                <li data-path="{{ k }}" style="--c:{{ cols[forloop.index0] }}">
+                    <span class="evo-key-icon"><i class="fas {{ icons[forloop.index0] }}"></i></span>
+                    <div><strong><span class="lang-en">{{ m.paths[k][0] }}</span><span class="lang-zh">{{ m.paths[k][1] }}</span></strong>
+                    <small><span class="lang-en">breaks: {{ m.breaks[k][0] }}</span><span class="lang-zh">打破：{{ m.breaks[k][1] }}</span></small></div>
+                </li>
+                {%- endfor %}
+            </ul>
+        </div>
+        <div class="evo-figure-map">{% include widgets/evo_map.html %}</div>
+    </div>
+
+    <div class="themes">
+        {%- for t in r.themes %}
+        {%- assign d = forloop.index | modulo: 4 %}
+        <article class="theme-card pillar reveal reveal-d{{ d }}" data-path="{{ t.path }}">
+            <div class="theme-card-head">
+                <div class="pillar-icon"><i class="{{ t.icon }}"></i></div>
+                <span class="theme-path"><i></i>
+                    {%- if t.path == 'single' -%}<span class="lang-en">{{ m.nodes.single[0] }}</span><span class="lang-zh">{{ m.nodes.single[1] }}</span>
+                    {%- else -%}<span class="lang-en">{{ m.paths[t.path][0] }}</span><span class="lang-zh">{{ m.paths[t.path][1] }}</span>{%- endif -%}
+                </span>
+                {%- if t.status == 'ongoing' %}
+                <span class="pillar-status"><span class="lang-en">In progress</span><span class="lang-zh">进行中</span></span>
+                {%- endif %}
+            </div>
+            <h3 class="theme-card-title"><span class="lang-en">{{ t.title }}</span><span class="lang-zh">{{ t.title_zh }}</span></h3>
+            <p class="theme-card-text"><span class="lang-en">{{ t.text }}</span><span class="lang-zh">{{ t.text_zh }}</span></p>
+            <div class="theme-card-foot">
+                {%- if t.papers %}
+                <div class="theme-papers">
+                    {%- for k in t.papers %}{% assign pp = site.data.papers[k] %}
+                    <button type="button" class="paper-pill{% if pp.review %} is-review{% endif %}" data-paper="{{ k }}"><strong>{{ pp.abbr }}</strong><span>{{ pp.venue }}{% if pp.review %}<span class="lang-en"> · under review</span><span class="lang-zh"> · 在审</span>{% endif %}</span><i class="fas fa-circle-info"></i></button>
+                    {%- endfor %}
+                </div>
+                {%- endif %}
+                <div class="pillar-tags">
+                    <span class="lang-en">{% for tg in t.tags %}<span class="pillar-tag">{{ tg }}</span>{% endfor %}</span>
+                    <span class="lang-zh">{% for tg in t.tags_zh %}<span class="pillar-tag">{{ tg }}</span>{% endfor %}</span>
+                </div>
+            </div>
+        </article>
+        {%- endfor %}
+    </div>
+
+    {%- if r.earlier %}
+    <p class="evo-earlier reveal"><i class="fas fa-seedling"></i><span><span class="lang-en">{{ r.earlier }}</span><span class="lang-zh">{{ r.earlier_zh }}</span></span></p>
+    {%- endif %}
+</section>

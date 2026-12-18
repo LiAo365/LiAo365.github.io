@@ -1,0 +1,3 @@
+{%- comment -%} Sets `paper_key` to the _data/papers.yml key whose `pub` matches include.slug (or empty). {%- endcomment -%}
+{%- assign paper_key = "" -%}
+{%- for entry in site.data.papers -%}{%- if entry[1].pub == include.slug -%}{%- assign paper_key = entry[0] -%}{%- endif -%}{%- endfor -%}

@@ -6,12 +6,23 @@ body_attr: >-
   data-spy="scroll" data-target="#navbar-year" data-offset="100"
 ---
 
+
 {% assign pubs_by_year = site.publications | sort: "date" | reverse | group_by_exp: "item", "item.date | date: '%Y'" %}
+
+<div class="page-head">{% include widgets/section_head.html tag="tag_publications_page" title="publications_title" lead="publications_lead" %}</div>
+
+<div class="pub-filter" role="group" aria-label="Filter">
+    <button type="button" class="is-active" data-filter="all"><i class="fas fa-list"></i><span class="lang-en">All</span><span class="lang-zh">全部</span> <em>{{ site.publications | size }}</em></button>
+    {%- assign n_first = 0 -%}{%- for it in site.publications -%}{%- assign fa = it.authors | first | replace: "*", "" | replace: "#", "" -%}{%- if fa == "Ao Li" -%}{%- assign n_first = n_first | plus: 1 -%}{%- endif -%}{%- endfor %}
+    {%- assign n_ccfa = 0 -%}{%- for it in site.publications -%}{%- assign fa = it.authors | first | replace: "*", "" | replace: "#", "" -%}{%- if fa == "Ao Li" and it.pub_last contains "CCF-A" -%}{%- assign n_ccfa = n_ccfa | plus: 1 -%}{%- endif -%}{%- endfor %}
+    <button type="button" data-filter="first"><i class="fas fa-pen-nib"></i><span class="lang-en">First author</span><span class="lang-zh">第一作者</span> <em>{{ n_first }}</em></button>
+    <button type="button" data-filter="ccfa"><i class="fas fa-award"></i><span class="lang-en">First-author CCF-A</span><span class="lang-zh">一作 CCF-A</span> <em>{{ n_ccfa }}</em></button>
+</div>
 
 <div class="row">
     <div class="col-12 col-lg-10">
         {% for year in pubs_by_year %}
-        <h2 class="pt-4" id="year-{{ year.name }}">{{ year.name }}</h2>
+        <h2 class="pt-4 reveal" id="year-{{ year.name }}">{{ year.name }}</h2>
         <div class="item-card-list">
             {% for item in year.items %}
                 {% include widgets/publication_item.html item=item %}
@@ -21,7 +32,7 @@ body_attr: >-
     </div>
 
     <div class="col-2 d-none d-lg-block">
-        <div id="navbar-year" class="nav nav-pills flex-column sticky-top" style="top: 80px">
+        <div id="navbar-year" class="nav nav-pills flex-column sticky-top">
             {% for year in pubs_by_year %}
             <a class="nav-link d-block" href="#year-{{ year.name }}">{{ year.name }}</a>
             {% endfor %}
@@ -29,3 +40,5 @@ body_attr: >-
     </div>
 
 </div>
+
+{% include widgets/paper_popovers.html %}

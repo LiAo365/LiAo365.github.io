@@ -1,0 +1,108 @@
+# Paper details shown in the popover (_includes/widgets/paper_popovers.html).
+# Any element with data-paper="<key>" opens the matching popover.
+# `pub` is the slug of the file in _publications (cover, authors, links, and the
+# #anchor on /publications). Under-review papers have no `pub`: title only.
+#
+# The text places each paper in the research programme (see _data/research.yml):
+# `place` says where it sits, `background` why that step is needed, `problem`
+# the question it answers, `idea` the core idea. Performance is left to the papers.
+
+edce:
+  abbr: EDCE
+  pub: 2024-mm-edce
+  venue: "ACM MM 2024"
+  place: ["Single model · reliable evidence · 1/3: visual evidence", "单个模型 · 依据可靠 · 1/3：视觉依据"]
+  task: "Weakly-supervised temporal action localization"
+  task_zh: "弱监督时序动作定位"
+  background: "Before a localization model's confidence can mean anything, its prediction has to come from the event itself. Visual evidence is the first place this breaks: context that co-occurs with an action leaks into what the model treats as the action."
+  background_zh: "定位置信度要有意义，前提是预测来自事件本身。视觉依据最先出问题：与动作共现的上下文被模型当成了动作的一部分。"
+  problem: "Without snippet-level labels, how can a model separate an action from its co-occurring context, and still respond to the less typical parts of the action?"
+  problem_zh: "没有片段级标注时，模型怎样把动作与共现的上下文区分开，同时不忽略动作中不典型的部分？"
+  idea: "Read the confusion as confounding in a structural causal model. The unobservable confounder is approximated from the disagreement between RGB and optical flow and removed by backdoor adjustment; consistency between salient snippets and their proposals brings back the atypical parts."
+  idea_zh: "把这种混淆看作结构因果模型中的混杂。不可观测的混杂因子用 RGB 与光流之间的差异来近似，再以后门调整消除；显著片段与所在候选区间之间的一致性约束，则把动作中不典型的部分找回来。"
+
+epsr:
+  abbr: EPSR
+  pub: 2025-tcsvt-epsr
+  venue: "IEEE TCSVT 2025"
+  place: ["Single model · reliable evidence · 2/3: query–video semantics", "单个模型 · 依据可靠 · 2/3：语义依据"]
+  task: "Video temporal grounding"
+  task_zh: "视频时序定位"
+  background: "Clean visual evidence still has to be matched to what the query asks for. Grounding models build on image–text features that were aligned only at the global level, so a query can land on content unrelated to the event it describes."
+  background_zh: "视觉依据干净了，还要和查询所指的内容对上。定位模型依赖的图文表征只在整体层面对齐，查询可能被对应到与所描述事件无关的内容上。"
+  problem: "How can query semantics be tied to the right moments when the pre-trained feature space blurs the target with its background?"
+  problem_zh: "预训练表征空间把目标与背景混在一起时，怎样让查询语义对应到正确的时刻？"
+  idea: "Treat text and video features as the two sides of a bipartite graph and let semantics flow both ways by random walk, whose limit has a closed form and adds no parameters; contrastive learning then separates query-relevant content from background."
+  idea_zh: "把文本表征与视频表征看作二分图的两侧，让语义沿随机游走双向传播；其极限有闭式解，不增加参数。再用对比学习把与查询相关的内容和背景分开。"
+
+secd:
+  abbr: SECD
+  pub: 2026-secd
+  venue: "ACM MM 2026"
+  place: ["Single model · reliable evidence · 3/3: the model's prior", "单个模型 · 依据可靠 · 3/3：先验依据"]
+  task: "Video temporal grounding with MLLMs"
+  task_zh: "基于多模态大模型的视频时序定位"
+  background: "With multimodal LLMs, the last source of evidence is the model's own prior. When the video says little, language habits take over, and the model writes timestamps that look right but are not grounded in what it saw."
+  background_zh: "换成多模态大模型之后，最后一个依据来源是模型自己的先验。视觉证据不足时，带偏置的语言先验取代视觉证据，主导时间戳的生成，模型写出格式正确、却并非来自所见内容的时间戳。"
+  problem: "How can the prior be taken out of the few tokens that decide a timestamp, without disturbing the rest of the output?"
+  problem_zh: "怎样只从决定时间戳的少数词元中去掉先验，而不扰动其余输出？"
+  idea: "Contrast only inside the subspace of digit tokens, where the timestamp is decided, and build the reference from intermediate layers weighted by their entropy on that subspace. The model is neither trained nor changed."
+  idea_zh: "只在决定时间戳的数字词元子空间内做对比，并以各中间层在该子空间上的熵为权重构造对比参考。模型既不训练，也不改动。"
+
+numd:
+  abbr: NuMD
+  pub: 2026-aaai-numd
+  venue: "AAAI 2027"
+  place: ["Single model · quantified uncertainty · 1/3: recover it", "单个模型 · 不确定性可量化 · 1/3：找回不确定性"]
+  task: "Video temporal grounding with MLLMs"
+  task_zh: "基于多模态大模型的视频时序定位"
+  background: "Once the evidence is right, the next question is how uncertain the model is. A generative grounder already holds a distribution over intervals; greedy decoding keeps one point of it and throws the uncertainty away."
+  background_zh: "依据可靠之后，下一个问题是模型有多不确定。生成式定位模型本来就给出了时间区间上的分布，贪心解码只留下其中一点，把不确定性丢掉了。"
+  problem: "How can the model's uncertainty about where the event is be recovered and used, rather than discarded?"
+  problem_zh: "怎样把模型对事件位置的不确定性找回来、用起来，而不是丢掉？"
+  idea: "Sample only valid timestamps, reweight the samples to undo temperature bias, and read off the distribution over intervals. Then choose the interval that is best in expectation under the overlap metric, as Bayesian decision theory prescribes."
+  idea_zh: "只采样合法的时间戳，用重要性权重抵消温度采样的偏差，得到时间区间上的分布；再按贝叶斯决策理论，选出在重叠度度量下期望最优的区间。"
+
+cord:
+  abbr: CORD
+  venue: "CVPR 2027"
+  review: true
+  title: "From Uncertain Predictions to Reliable Decisions for Generative Video Temporal Grounding"
+  place: ["Single model · quantified uncertainty · 2/3: calibrate it", "单个模型 · 不确定性可量化 · 2/3：校准置信度"]
+  task: "Video temporal grounding with MLLMs"
+  task_zh: "基于多模态大模型的视频时序定位"
+  background: "The recovered distribution gives a confidence, but a confidence only helps if it matches how good the answer really is. Agreement among samples measures the model's consistency with itself, not with the event; when the samples share a bias, so does their consensus."
+  background_zh: "有了分布就有了置信度，但置信度只有和答案的实际质量相符才有用。样本之间的一致只说明模型与自己一致，不说明与事件一致；样本一起偏了，共识也跟着偏。"
+  problem: "How can where repeated decodes concentrate on the timeline be turned into a confidence that matches real localization quality?"
+  problem_zh: "怎样把多次解码区间在时间轴上的分布，变成与实际定位质量相符的置信度？"
+  idea: "Count how often decoded intervals cover each moment and calibrate it with isotonic regression on labeled data into a prediction of whether that moment belongs to the event. A coverage objective built on it approximates expected localization quality with bounded error and is solved exactly over contiguous intervals; each result carries a group-level quality estimate with a finite-sample guarantee."
+  idea_zh: "统计时间轴上每个位置被解码区间覆盖的比例，用保序回归在标注数据上把它校准为“该位置属于目标事件”的预测；在此基础上定义覆盖率目标，它以有界误差逼近期望定位质量，可在连续区间上精确求解。每个结果附带一个具有有限样本保证的组级质量估计。"
+
+conftg:
+  abbr: ConfTG
+  pub: 2026-aaai-conftg
+  venue: "AAAI 2027"
+  place: ["Single model · quantified uncertainty · 3/3: bound the risk", "单个模型 · 不确定性可量化 · 3/3：控制风险"]
+  task: "Video temporal grounding with MLLMs"
+  task_zh: "基于多模态大模型的视频时序定位"
+  background: "Calibrated scores describe the average case. Someone who has to act on a single answer needs more: a risk level chosen in advance, and a guarantee that it holds."
+  background_zh: "校准后的分数描述的是平均情况。使用者要依据单个结果作决定，还需要能预先指定风险水平，并有在有限样本下成立、不依赖分布假设的保证。"
+  problem: "How can a pre-trained grounder's interval be widened just enough that the expected fraction of the event it misses stays below a chosen level, without training a separate model?"
+  problem_zh: "怎样在不另外训练模型的前提下，把预训练定位模型给出的区间外扩到恰好足够，使其遗漏目标事件的期望比例不超过预先给定的水平？"
+  idea: "Use the spread of sampled start and end points as a per-query difficulty signal, and set the widening by conformal risk control on held-out data. The guarantee rests only on calibration, so a poor difficulty signal makes the interval wider but never breaks the bound."
+  idea_zh: "以多次采样中起点、终点的离散程度作为每条查询的难度信号，再在留出数据上用共形风险控制确定扩展幅度。保证只依赖校准这一步，难度估计不准只会让区间变宽，不会破坏上界。"
+
+art:
+  abbr: ART
+  venue: "CVPR 2027"
+  review: true
+  title: "Executable Counterfactuals for Risk Estimation in Recomposable Visual Agents"
+  place: ["Evolving system · update path · first step", "演化系统 · 更新路径 · 第一步"]
+  task: "Risk estimation for recomposed visual agents"
+  task_zh: "可重组视觉智能体的风险估计"
+  background: "Every guarantee above assumes the model stays fixed. Real agents are recomposed: a planner or a vision tool is swapped for a stronger one, and the reliability numbers measured on the old agent no longer hold."
+  background_zh: "前面的保证都假设模型固定不变。真实的智能体会被重组：规划模型或视觉工具被换成更强的版本，在旧智能体上测得的可靠性结论随之不再成立。"
+  problem: "After a recomposition, overall accuracy can hide newly introduced errors. Without labeling the new answers, how can the risk of each answer be estimated?"
+  problem_zh: "重组后整体准确率可能掩盖新引入的错误；不标注新答案，怎样估计每个答案的风险？"
+  idea: "The agent before the swap can still be run, so it serves as an executable counterfactual. When both give the same answer they are right or wrong together, so risk splits into two terms: for agreeing answers it is set by the original agent's reliability; for disagreeing answers it depends on how often the agent's earlier recompositions fixed errors versus introduced them."
+  idea_zh: "替换前的智能体仍可运行，可作为可执行的反事实。两者给出相同答案时必然同对或同错，风险因此分解为一致与不一致两项：一致答案的风险由原智能体的可靠性决定；不一致答案的风险，取决于该智能体以往重组中纠正错误与引入错误的比例。"

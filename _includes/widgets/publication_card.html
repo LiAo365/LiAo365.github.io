@@ -1,12 +1,13 @@
+{%- comment -%} Homepage: selected publications as image cards. {%- endcomment -%}
 {% assign publications = include.publications %}
-<section class="my-4">
-    <h5 class="section-title section-heading">
-        <i class="fas fa-star"></i> {% include i18n.html key="selected_publications" %}
-        <a class="small font-weight-normal ml-auto" href="{{ 'publications' | relative_url }}">{% include i18n.html key="all_publications" %} <i class="fas fa-angle-double-right"></i></a>
-    </h5>
-    <div class="item-card-list">
-        {% for item in publications limit:include.limit %}
-            {% include widgets/publication_item.html item=item %}
-        {% endfor %}
+<section class="theme-section home-pubs" id="publications">
+    {% include widgets/section_head.html tag="tag_publications" title="pubs_title" lead="pubs_lead" %}
+    <div class="pubs">
+        {%- for item in publications limit:include.limit %}
+        {% include widgets/pub_tile.html item=item index=forloop.index %}
+        {%- endfor %}
+    </div>
+    <div class="section-more reveal">
+        <a class="btn-theme btn-ghost" href="{{ '/publications' | relative_url }}">{% include i18n.html key="all_publications" %} <i class="fas fa-arrow-right"></i></a>
     </div>
 </section>

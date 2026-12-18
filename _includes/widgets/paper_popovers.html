@@ -1,0 +1,63 @@
+{%- comment -%}
+  One dialog per entry in _data/papers.yml. Opened by any element carrying
+  data-paper="<key>" (theme.js). Published papers pull cover, authors and links
+  from the matching _publications file (`pub`).
+{%- endcomment -%}
+<div class="paper-pop-layer" id="paper-pop-layer" hidden>
+    <div class="paper-pop-backdrop" data-pop-close></div>
+    {%- for entry in site.data.papers %}
+    {%- assign key = entry[0] -%}
+    {%- assign p = entry[1] -%}
+    {%- assign doc = nil -%}
+    {%- if p.pub -%}{%- assign doc = site.publications | where_exp: "d", "d.slug == p.pub" | first -%}{%- endif -%}
+    <div class="paper-pop" id="paper-pop-{{ key }}" role="dialog" aria-modal="true" aria-labelledby="paper-pop-title-{{ key }}" hidden>
+        <button type="button" class="paper-pop-close" data-pop-close aria-label="Close"><i class="fas fa-xmark"></i></button>
+        <div class="paper-pop-head">
+            <span class="paper-pop-abbr">{{ p.abbr }}</span>
+            <span class="paper-pop-venue">{{ p.venue }}</span>
+            {%- if p.review %}<span class="paper-pop-review"><span class="lang-en">Under review</span><span class="lang-zh">在审</span></span>{% endif %}
+            {%- if doc and doc.pub_last %}<span class="paper-pop-rank">{{ doc.pub_last }}</span>{% endif %}
+        </div>
+        <h3 class="paper-pop-title" id="paper-pop-title-{{ key }}">
+            {%- if doc %}{% include widgets/pub_title.html item=doc %}{% else %}{{ p.title }}{% endif -%}
+        </h3>
+        {%- if doc %}<p class="paper-pop-authors">{% include widgets/author_list.html authors=doc.authors %}</p>{% endif %}
+        <div class="paper-pop-meta">
+            <span class="paper-pop-place"><i class="fas fa-location-dot"></i><span class="lang-en">{{ p.place[0] }}</span><span class="lang-zh">{{ p.place[1] }}</span></span>
+            <span class="paper-pop-task"><i class="fas fa-tag"></i><span class="lang-en">{{ p.task }}</span><span class="lang-zh">{{ p.task_zh }}</span></span>
+        </div>
+
+        <div class="paper-pop-body">
+            {%- if doc and doc.cover %}
+            <a class="paper-pop-cover" href="{{ doc.cover | relative_url }}" target="_blank" title="Open figure"><img data-src="{{ doc.cover | relative_url }}" alt="{{ p.abbr }} overview"><span><i class="fas fa-magnifying-glass-plus"></i></span></a>
+            {%- endif %}
+            <dl class="paper-pop-facts">
+                <dt><i class="fas fa-book-open"></i><span class="lang-en">Background</span><span class="lang-zh">研究背景</span></dt>
+                <dd><span class="lang-en">{{ p.background }}</span><span class="lang-zh">{{ p.background_zh }}</span></dd>
+                <dt><i class="fas fa-circle-question"></i><span class="lang-en">Problem</span><span class="lang-zh">研究问题</span></dt>
+                <dd><span class="lang-en">{{ p.problem }}</span><span class="lang-zh">{{ p.problem_zh }}</span></dd>
+                <dt><i class="fas fa-lightbulb"></i><span class="lang-en">Core idea</span><span class="lang-zh">核心思想</span></dt>
+                <dd><span class="lang-en">{{ p.idea }}</span><span class="lang-zh">{{ p.idea_zh }}</span></dd>
+            </dl>
+        </div>
+
+        <div class="paper-pop-actions">
+            {%- if doc %}
+            {%- for link in doc.links %}
+            {%- if link[1].url -%}{%- assign url = link[1].url -%}{%- else -%}{%- assign url = link[1] -%}{%- endif -%}
+            {%- assign lk = link[0] | downcase -%}
+            {%- include widgets/link_icon.html k=lk u=url -%}
+            {%- if url == "" or url == nil %}
+            <span class="btn-theme btn-ghost is-disabled"><i class="{{ icon }}"></i>{{ link[0] }} <small><i class="fas fa-clock"></i> {% include i18n.html key="coming_soon" %}</small></span>
+            {%- else %}
+            <a class="btn-theme {% if forloop.first %}btn-primary-grad{% else %}btn-ghost{% endif %}" href="{{ url }}" target="_blank"><i class="{{ icon }}"></i>{{ link[0] }}</a>
+            {%- endif %}
+            {%- endfor %}
+            <a class="btn-theme btn-ghost" href="{{ '/publications' | relative_url }}#{{ p.pub }}"><i class="fas fa-list"></i>{% if page.url contains '/publications' %}<span class="lang-en">Show in list</span><span class="lang-zh">在列表中查看</span>{% else %}{% include i18n.html key="all_publications" %}{% endif %}</a>
+            {%- else %}
+            <span class="paper-pop-note"><i class="fas fa-hourglass-half"></i><span class="lang-en">Under double-blind review; paper and code will be released after the decision.</span><span class="lang-zh">论文处于双盲评审中，结果公布后再公开论文与代码。</span></span>
+            {%- endif %}
+        </div>
+    </div>
+    {%- endfor %}
+</div>
