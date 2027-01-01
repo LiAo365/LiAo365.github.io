@@ -488,22 +488,22 @@ body.theme .container-lg { max-width: 1200px; padding-left: 2rem; padding-right:
 
 .section-more { margin-top: 2.2rem; text-align: center; }
 
-/* Scroll reveal: only hides content once theme.js has marked the page ready */
-.reveal-ready .reveal {
-    opacity: 0;
-    transform: translateY(28px);
-    transition: opacity 0.7s ease, transform 0.7s ease;
+/* Scroll reveal: only hides content once theme.js has marked the page ready.
+   Runs as a one-shot animation, so it never sets transform or transition on the
+   element itself and cannot interfere with the hover effects of the cards. */
+.reveal-ready .reveal:not(.is-visible) { opacity: 0; }
+.reveal-ready .reveal.is-visible { animation-name: t-reveal; animation-duration: 0.6s; animation-timing-function: ease; animation-fill-mode: backwards; }
+.reveal-ready .reveal-d1 { animation-delay: 0.08s; }
+.reveal-ready .reveal-d2 { animation-delay: 0.16s; }
+.reveal-ready .reveal-d3 { animation-delay: 0.24s; }
+.reveal-ready .reveal-d0 { animation-delay: 0.32s; }
+
+@keyframes t-reveal {
+    from { opacity: 0; transform: translateY(16px); }
 }
 
-.reveal-ready .reveal.is-visible { opacity: 1; }
-.reveal-ready .reveal.is-visible:not(:hover) { transform: none; }
-.reveal-ready .reveal-d1 { transition-delay: 0.08s; }
-.reveal-ready .reveal-d2 { transition-delay: 0.16s; }
-.reveal-ready .reveal-d3 { transition-delay: 0.24s; }
-.reveal-ready .reveal-d0 { transition-delay: 0.32s; }
-
 @media (prefers-reduced-motion: reduce) {
-    .reveal-ready .reveal { opacity: 1; transform: none; transition: none; }
+    .reveal-ready .reveal:not(.is-visible), .reveal-ready .reveal.is-visible { opacity: 1; animation: none; }
     .status-dot, .hero-scroll { animation: none; }
     html { scroll-behavior: auto; }
 }

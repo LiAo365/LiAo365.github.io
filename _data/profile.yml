@@ -11,6 +11,7 @@ positions:
   url: https://www.cqu.edu.cn/
   logo: /assets/images/badges/CQU.png
 - name: Former Visiting Ph.D., A*STAR Singapore
+  url: https://www.a-star.edu.sg/
   logo: /assets/images/badges/ASTAR.png
 
 positions_zh:
@@ -19,6 +20,7 @@ positions_zh:
   url: https://www.cqu.edu.cn/
   logo: /assets/images/badges/CQU.png
 - name: 新加坡科技研究局 A*STAR 联合培养博士（已结业）
+  url: https://www.a-star.edu.sg/
   logo: /assets/images/badges/ASTAR.png
 
 # Research-focus line shown under the name on the homepage.
@@ -34,8 +36,8 @@ hero_title_after: "under composition, update, and self‑improvement."
 hero_title_zh: "让 AI 系统在组合、更新与自我改进之下，依然"
 hero_title_grad_zh: "知道自己何时可信。"
 hero_title_after_zh: ""
-hero_sub: "I'm <strong>Ao Li</strong>, a Ph.D. candidate in Software Engineering at Chongqing University, advised by Prof. Yongxin Ge, and a former CSC visiting Ph.D. student at A*STAR, Singapore, with Prof. Joey Tianyi Zhou. My published work helps video models localize events from the right evidence and turns their sampling uncertainty into <strong>risk guarantees</strong>. I am now studying whether such guarantees still hold when models are combined with tools and other agents, updated after deployment, or left to improve themselves."
-hero_sub_zh: "我是<strong>李傲</strong>，重庆大学软件工程博士研究生，导师为葛永新教授；曾获国家留学基金委资助，在新加坡 A*STAR 联合培养一年，合作导师为 Joey Tianyi Zhou 教授。我已发表的论文研究视频中的动作与事件定位：让模型依据正确的视觉证据作答，并把模型的不确定性转化为<strong>有理论保证的风险控制</strong>。目前研究模型接入工具和其他智能体、上线后被更新或自我改进时，这些保证是否依然成立，不成立时如何修正。"
+hero_sub: "I'm <strong>Ao Li</strong>, a Ph.D. candidate in Software Engineering at <a href='https://www.cqu.edu.cn/' target='_blank' rel='noopener'>Chongqing University</a>, advised by <a href='https://www.cse.cqu.edu.cn/info/2165/8486.htm' target='_blank' rel='noopener'>Prof. Yongxin Ge</a>, and a former CSC visiting Ph.D. student at <a href='https://www.a-star.edu.sg/' target='_blank' rel='noopener'>A*STAR, Singapore</a>, with <a href='https://joeyzhouty.github.io/' target='_blank' rel='noopener'>Prof. Joey Tianyi Zhou</a>. My published work helps video models localize events from the right evidence and turns their sampling uncertainty into <strong>risk guarantees</strong>. I am now studying whether such guarantees still hold when models are combined with tools and other agents, updated after deployment, or left to improve themselves."
+hero_sub_zh: "我是<strong>李傲</strong>，<a href='https://www.cqu.edu.cn/' target='_blank' rel='noopener'>重庆大学</a>软件工程博士研究生，导师为<a href='https://www.cse.cqu.edu.cn/info/2165/8486.htm' target='_blank' rel='noopener'>葛永新教授</a>；曾获国家留学基金委资助，在<a href='https://www.a-star.edu.sg/' target='_blank' rel='noopener'>新加坡 A*STAR</a> 联合培养一年，合作导师为 <a href='https://joeyzhouty.github.io/' target='_blank' rel='noopener'>Joey Tianyi Zhou 教授</a>。我已发表的论文研究视频中的动作与事件定位：让模型依据正确的视觉证据作答，并把模型的不确定性转化为<strong>有理论保证的风险控制</strong>。目前研究模型接入工具和其他智能体、上线后被更新或自我改进时，这些保证是否依然成立，不成立时如何修正。"
 # Four figures in the hero; `num: auto_pubs` counts _publications.
 hero_stats:
 - num: "4"

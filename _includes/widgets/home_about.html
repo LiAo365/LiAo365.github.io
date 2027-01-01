@@ -2,8 +2,8 @@
 <section class="theme-section home-about" id="about">
     {% include widgets/section_head.html tag="tag_about" title="about_title" %}
     <div class="about-positions reveal reveal-d1">
-        <div class="lang-en d-contents">{% for pos in p.positions %}<span>{% if pos.logo %}<img src="{{ pos.logo | relative_url }}" alt="">{% else %}<i class="fas fa-user-graduate"></i>{% endif %}{{ pos.name }}</span>{% endfor %}</div>
-        <div class="lang-zh d-contents">{% for pos in p.positions_zh %}<span>{% if pos.logo %}<img src="{{ pos.logo | relative_url }}" alt="">{% else %}<i class="fas fa-user-graduate"></i>{% endif %}{{ pos.name }}</span>{% endfor %}</div>
+        <div class="lang-en d-contents">{% for pos in p.positions %}<span>{% if pos.logo %}<img src="{{ pos.logo | relative_url }}" alt="">{% else %}<i class="fas fa-user-graduate"></i>{% endif %}{% if pos.url %}<a href="{{ pos.url }}" target="_blank" rel="noopener">{{ pos.name }}</a>{% else %}{{ pos.name }}{% endif %}</span>{% endfor %}</div>
+        <div class="lang-zh d-contents">{% for pos in p.positions_zh %}<span>{% if pos.logo %}<img src="{{ pos.logo | relative_url }}" alt="">{% else %}<i class="fas fa-user-graduate"></i>{% endif %}{% if pos.url %}<a href="{{ pos.url }}" target="_blank" rel="noopener">{{ pos.name }}</a>{% else %}{{ pos.name }}{% endif %}</span>{% endfor %}</div>
     </div>
     <div class="about-bio reveal reveal-d2">
         <div class="lang-en">{{ p.short_bio }}</div>

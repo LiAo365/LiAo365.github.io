@@ -50,8 +50,8 @@ navbar_title: More
             <div class="more-profile spotlight reveal">
                 <img class="more-portrait" src="{{ p.portrait_url | relative_url }}" alt="{{ p.primary_name }}">
                 <div class="more-profile-name"><span class="lang-en">{{ p.primary_name }}</span><span class="lang-zh">{{ p.primary_name_zh }} <small class="text-muted">{{ p.primary_name }}</small></span></div>
-                <div class="more-profile-pos lang-en">{% for pos in p.positions %}<div>{% if pos.logo %}<img src="{{ pos.logo | relative_url }}" alt="">{% endif %}{{ pos.name }}</div>{% endfor %}</div>
-                <div class="more-profile-pos lang-zh">{% for pos in p.positions_zh %}<div>{% if pos.logo %}<img src="{{ pos.logo | relative_url }}" alt="">{% endif %}{{ pos.name }}</div>{% endfor %}</div>
+                <div class="more-profile-pos lang-en">{% for pos in p.positions %}<div>{% if pos.logo %}<img src="{{ pos.logo | relative_url }}" alt="">{% endif %}{% if pos.url %}<a href="{{ pos.url }}" target="_blank" rel="noopener">{{ pos.name }}</a>{% else %}{{ pos.name }}{% endif %}</div>{% endfor %}</div>
+                <div class="more-profile-pos lang-zh">{% for pos in p.positions_zh %}<div>{% if pos.logo %}<img src="{{ pos.logo | relative_url }}" alt="">{% endif %}{% if pos.url %}<a href="{{ pos.url }}" target="_blank" rel="noopener">{{ pos.name }}</a>{% else %}{{ pos.name }}{% endif %}</div>{% endfor %}</div>
             </div>
             {%- endif %}
             <div class="my-3 bg-white rounded-xl theme-box spotlight reveal">

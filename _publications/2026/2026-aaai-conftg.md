@@ -25,7 +25,6 @@ authors:
   - Heng Zhao
   - Joey Tianyi Zhou
 links:
-  # TODO: fill in after camera-ready / code release.
-  Paper: ""
-  Code: ""
+  Paper: https://arxiv.org/abs/2612.41065
+  Code: https://github.com/LiAo365/ConfTG-AAAI27
 ---
